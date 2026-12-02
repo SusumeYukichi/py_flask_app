@@ -54,7 +54,6 @@ def get_new_list(list_obj):
     return new_list
 
 
-# ========================================
 def get_match_obj(file_obj):
 
     pattern_obj = re.compile(
@@ -96,11 +95,13 @@ def get_regex_obj():
     return regex_obj
 
 
-# 機能の集約
+# ========================================
+# 抽出結果のテキスト保存
+
+
 def get_save_obj():
-    file_obj = get_file_obj()
-    match_obj = get_match_obj(file_obj)
-    save_obj = "\n".join(match_obj)
+    regex_obj = get_regex_obj()
+    save_obj = "\n".join(regex_obj)
 
     return save_obj
 
