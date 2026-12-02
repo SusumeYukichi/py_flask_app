@@ -18,7 +18,7 @@ def get_replace():
     return render_template(
         "text_processing/replace.html",
         header_message=header_message,
-        replaced_result=replace_obj,
+        replace_obj=replace_obj,
     )
 
 

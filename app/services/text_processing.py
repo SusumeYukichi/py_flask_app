@@ -40,9 +40,16 @@ def get_list_obj(file_obj):
 
 def get_new_list(list_obj):
     new_list = []
-    for obj in list_obj:
-        lines = obj.replace("、", "\n").replace("。", "\n").replace("：", "\n")
-        new_list.append(lines)
+    for i, obj in enumerate(list_obj):
+        replace_obj = (
+            obj.replace("。", ".\n")
+            .replace("：", ":\n")
+            .replace("、", ",")
+            .replace("（", " (")
+            .replace("）", ") ")
+        )
+
+        new_list.append(f"{i + 1}. {replace_obj}")
 
     return new_list
 
