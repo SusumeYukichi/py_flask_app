@@ -10,7 +10,7 @@ txt_bp = Blueprint(
 
 
 @txt_bp.route("/replace")
-def new_line():
+def get_replace():
     header_message = "改行表示画面"
 
     replace_obj = text_processing.get_replace_obj()

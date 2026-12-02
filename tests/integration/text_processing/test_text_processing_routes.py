@@ -1,5 +1,5 @@
 class TestText_ProcessingRoutes:
-    def test_new_line_page(
+    def test_get_replace_page(
         self,
         integration_client,
     ):
