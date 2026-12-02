@@ -91,11 +91,18 @@ def get_replace_obj():
 # 機能の集約
 def get_regex_obj():
     file_obj = get_file_obj()
+    regex_obj = get_match_obj(file_obj)
+
+    return regex_obj
+
+
+# 機能の集約
+def get_save_obj():
+    file_obj = get_file_obj()
     match_obj = get_match_obj(file_obj)
-    set_count_obj = len(set(match_obj))
     save_obj = "\n".join(match_obj)
 
-    return save_obj, set_count_obj
+    return save_obj
 
 
 # 保存処理

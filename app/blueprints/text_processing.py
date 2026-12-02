@@ -25,13 +25,15 @@ def get_replace():
 @txt_bp.route("/regex")
 def get_regex():
     header_message = "用語抽出画面"
+    regex_obj = text_processing.get_regex_obj()
+    set_count_obj = len(set(regex_obj))
 
-    save_obj, set_count_obj = text_processing.get_regex_obj()
+    save_obj = text_processing.get_save_obj()
     text_processing.write_file(save_obj)
 
     return render_template(
         "text_processing/regex.html",
         header_message=header_message,
-        regex_list=save_obj,
+        regex_list=regex_obj,
         word_count=set_count_obj,
     )
