@@ -32,20 +32,15 @@ def index():
 def input_file():
     header_message = ".txt表示画面"
 
-    # ファイルのPath取得
-    file_path = text_processing.get_input_file_path()
-
-    # 対象ファイル取得 input.txt
-    file_content = text_processing.read_input_file(file_path)
-
-    # 対象ファイルのテキスト文字数カウント
-    character_count = text_processing.count_characters(file_content)
+    file_path = text_processing.get_path()
+    read_obj = text_processing.read_file(file_path)
+    count_obj = len(read_obj)
 
     return render_template(
         "text_processing/input.html",
         header_message=header_message,
-        file_content=file_content,
-        character_count=character_count,
+        file_content=read_obj,
+        character_count=count_obj,
     )
 
 
