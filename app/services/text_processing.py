@@ -5,13 +5,21 @@ from flask import current_app
 
 # ======================================
 
-root_dir = Path(current_app.root_path)
-save_dir = root_dir / "instance" / "text_files"
 
-# ======================================
+def get_root_dir():
+    root_dir = Path(current_app.root_path)
+
+    return root_dir
 
 
-def get_path():
+def get_save_dir(root_dir):
+    save_dir = root_dir / "instance" / "text_files"
+    save_path = save_dir / "output.txt"
+
+    return save_dir, save_path
+
+
+def get_file_path(root_dir):
     file_path = root_dir / "text_files" / "input" / "input.txt"
     current_app.logger.info("input.txtのパス取得が完了しました.")
 
@@ -24,34 +32,23 @@ def read_file(file_path):
     return read_obj
 
 
-def get_list_obj(read_obj):
-    list_obj = read_obj.split("\n")
+def get_list_obj(file_obj):
+    list_obj = file_obj.split("\n")
 
     return list_obj
 
 
-def get_replace_obj(list_obj):
+def get_new_list(list_obj):
     new_list = []
     for obj in list_obj:
         lines = obj.replace("、", "\n").replace("。", "\n").replace("：", "\n")
         new_list.append(lines)
-    save_obj = "\n".join(new_list)
 
-    return save_obj
-
-
-# ========================================
-# 機能の集約
-def get_replace():
-    file_path = get_path()
-    read_obj = read_file(file_path)
-    list_obj = get_list_obj(read_obj)
-    replace_obj = get_replace_obj(list_obj)
-    return replace_obj
+    return new_list
 
 
 # ========================================
-def get_match_obj(read_obj):
+def get_match_obj(file_obj):
 
     pattern_obj = re.compile(
         r"""
@@ -61,35 +58,43 @@ def get_match_obj(read_obj):
     )
 
     # match_obj　list型
-    match_obj = pattern_obj.findall(read_obj)
+    match_obj = pattern_obj.findall(file_obj)
 
     return match_obj
 
 
-# ======================================
-def get_regex_obj(match_obj):
+# ========================================
+# 機能の集約
+def get_file_obj():
+    root_dir = get_root_dir()
+    file_path = get_file_path(root_dir)
+    file_obj = read_file(file_path)
+    return file_obj
 
-    # listのstr型変換
+
+# 機能の集約
+def get_replace_obj():
+    file_obj = get_file_obj()
+    list_obj = get_list_obj(file_obj)
+    new_list = get_new_list(list_obj)
+    replace_obj = "\n".join(new_list)
+    return replace_obj
+
+
+# 機能の集約
+def get_regex_obj():
+    file_obj = get_file_obj()
+    match_obj = get_match_obj(file_obj)
+    set_count_obj = len(set(match_obj))
     save_obj = "\n".join(match_obj)
 
-    return save_obj
+    return save_obj, set_count_obj
 
 
-# ======================================
-# 機能の集約
-def get_regex():
-    file_path = get_path()
-    read_obj = read_file(file_path)
-    match_obj = get_match_obj(read_obj)
-    save_obj = get_regex_obj(match_obj)
-    set_count_obj = len(set(match_obj))
-    save_path = save_dir / "output.txt"
-
-    return save_obj, save_path, set_count_obj
-
-
-# ======================================
-def write_file(save_obj, save_path):
+# 保存処理
+def write_file(save_obj):
+    root_dir = get_root_dir()
+    save_dir, save_path = get_save_dir(root_dir)
     save_dir.mkdir(parents=True, exist_ok=True)
     save_path.write_text(save_obj, encoding="utf-8")
     current_app.logger.info("ファイル保存が完了しました.")

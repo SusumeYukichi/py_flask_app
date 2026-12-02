@@ -32,14 +32,13 @@ def index():
 def input_file():
     header_message = ".txt表示画面"
 
-    file_path = text_processing.get_path()
-    read_obj = text_processing.read_file(file_path)
-    count_obj = len(read_obj)
+    file_obj = text_processing.get_file_obj()
+    count_obj = len(file_obj)
 
     return render_template(
         "text_processing/input.html",
         header_message=header_message,
-        file_content=read_obj,
+        file_content=file_obj,
         character_count=count_obj,
     )
 

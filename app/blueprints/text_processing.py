@@ -13,7 +13,7 @@ txt_bp = Blueprint(
 def new_line():
     header_message = "改行表示画面"
 
-    replace_obj = text_processing.get_replace()
+    replace_obj = text_processing.get_replace_obj()
 
     return render_template(
         "text_processing/replace.html",
@@ -26,8 +26,8 @@ def new_line():
 def get_regex():
     header_message = "用語抽出画面"
 
-    save_obj, save_path, set_count_obj = text_processing.get_regex()
-    text_processing.write_file(save_obj, save_path)
+    save_obj, set_count_obj = text_processing.get_regex_obj()
+    text_processing.write_file(save_obj)
 
     return render_template(
         "text_processing/regex.html",
