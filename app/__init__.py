@@ -12,10 +12,13 @@ from .config import Config
 from .extensions import csrf, db, login_manager, migrate
 from .filters import register_filters
 
+message_list = [
+    "ステータスコード:404",
+    "お探しのページは見つかりませんでした.",
+]
 
-def create_app(
-    config_class=Config,
-):
+
+def create_app(config_class=Config):
 
     APP_DIR = Path(__file__).resolve().parent
 
@@ -53,18 +56,12 @@ def create_app(
     @app.errorhandler(404)
     def show_404_page(error):
         msg = error.description
-        print(
-            "404エラー内容:",
-            msg,
-        )
-
-        header_message = "ステータスコード:404"
-        error_message = "お探しのページは見つかりませんでした."
+        print("404エラー内容:", msg)
 
         return render_template(
             "error/404.html",
-            header_message=header_message,
-            error_message=error_message,
+            header_message=message_list[0],
+            error_message=message_list[1],
         ), 404
 
     return app
