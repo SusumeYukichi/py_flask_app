@@ -4,12 +4,7 @@ from flask_login import current_user, login_required
 from ..extensions import db
 from ..forms import InputForm
 from ..models import Memo
-from ..services import (
-    get_categories,
-    get_count_memo_number,
-    get_memo_table,
-    text_processing,
-)
+from ..services import main, text_processing
 
 # url_prefix不要:('/')
 main_bp = Blueprint(
@@ -59,10 +54,8 @@ def input_file():
 @main_bp.route("/lists")
 @login_required
 def lists():
-    memo_table = get_memo_table()
-    memo_categories = get_categories(memo_table)
 
-    memo_count = get_count_memo_number()
+    memo_table, memo_categories, memo_count = main.get_memo_list()
 
     return render_template(
         render_list[2],
