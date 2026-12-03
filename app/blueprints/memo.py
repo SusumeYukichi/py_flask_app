@@ -11,15 +11,15 @@ memo_bp = Blueprint(
     url_prefix="/memo",
 )
 
+header_list = [
+    "用語新規作成画面",
+    "用語編集(更新)画面",
+]
 
-@memo_bp.route(
-    "/new",
-    methods=["GET", "POST"],
-)
+
+@memo_bp.route("/new", methods=["GET", "POST"])
 @login_required
 def new_index():
-    header_message = "用語新規作成画面"
-
     form = InputForm()
 
     if form.validate_on_submit():
@@ -42,19 +42,14 @@ def new_index():
     # GETまたはPOST:バリデーションFalse
     return render_template(
         "memo/new.html",
-        header_message=header_message,
+        header_message=header_list[0],
         form=form,
     )
 
 
-@memo_bp.route(
-    "/edit/<int:memo_id>",
-    methods=["GET", "POST"],
-)
+@memo_bp.route("/edit/<int:memo_id>", methods=["GET", "POST"])
 @login_required
 def edit_memo(memo_id):
-    header_message = "用語編集(更新)画面"
-
     memo = db.first_or_404(
         db.select(Memo).filter_by(
             id=memo_id,
@@ -80,15 +75,12 @@ def edit_memo(memo_id):
     # GETまたはPOST:バリデーションFalse
     return render_template(
         "memo/edit.html",
-        header_message=header_message,
+        header_message=header_list[1],
         form=form,
     )
 
 
-@memo_bp.route(
-    "/delete/<int:memo_id>",
-    methods=["POST"],
-)
+@memo_bp.route("/delete/<int:memo_id>", methods=["POST"])
 @login_required
 def delete_memo(memo_id):
 
