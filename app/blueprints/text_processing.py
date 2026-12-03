@@ -30,7 +30,7 @@ def get_replace():
     return render_template(
         render_list[0],
         header_message=header_list[0],
-        replace_obj=replace_obj,
+        obj=replace_obj,
     )
 
 
@@ -43,6 +43,6 @@ def get_regex():
     return render_template(
         render_list[1],
         header_message=header_list[1],
-        regex_list=regex_obj,
-        word_count=set_count_obj,
+        list_obj=regex_obj,
+        count_obj=set_count_obj,
     )

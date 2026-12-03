@@ -9,14 +9,14 @@
     <div>
         <p class="app-count-up">
             抽出結果(重複削除後)は
-            <span>{{ word_count }}</span>
+            <span>{{ count_obj }}</span>
             件です.
         </p>
     </div>
 {% endblock %}
 
 {% block content %}
-    {% if regex_list %}
+    {% if list_obj %}
         <div>
             <table>
                 <thead>
@@ -26,10 +26,10 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {% for key in regex_list | sort | unique %}
+                    {% for obj in list_obj | sort | unique %}
                         <tr>
                             <td>{{ loop.index }}</td>
-                            <td>{{ key }}</td>
+                            <td>{{ obj }}</td>
                         </tr>
                     {% endfor %}
                 </tbody>
