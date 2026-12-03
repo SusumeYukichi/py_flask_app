@@ -32,9 +32,11 @@ user_message = [
 @login_required
 def new_index():
     form, memo = get_new_index()
+
     if form.validate_on_submit():
         db.session.add(memo)
         db.session.commit()
+
         flash(f"{user_message[0]} 成功")
         return redirect(url_for("main.lists"))
 
@@ -50,9 +52,8 @@ def new_index():
 @login_required
 def edit_memo(memo_id):
 
-    memo = db.first_or_404(
-        db.select(Memo).filter_by(id=memo_id, user_id=current_user.id)
-    )
+    db_obj = db.select(Memo).filter_by(id=memo_id, user_id=current_user.id)
+    memo = db.first_or_404(db_obj)
 
     form = InputForm(obj=memo)
 
@@ -81,9 +82,8 @@ def edit_memo(memo_id):
 @login_required
 def delete_memo(memo_id):
 
-    memo = db.first_or_404(
-        db.select(Memo).filter_by(id=memo_id, user_id=current_user.id)
-    )
+    db_obj = db.select(Memo).filter_by(id=memo_id, user_id=current_user.id)
+    memo = db.first_or_404(db_obj)
 
     db.session.delete(memo)
     db.session.commit()
