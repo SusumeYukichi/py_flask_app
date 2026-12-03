@@ -21,6 +21,12 @@ render_list = [
     "auth/login.html",
 ]
 
+user_message = [
+    "アカウント登録",
+    "ログイン",
+    "ログアウト",
+]
+
 
 @auth_bp.route("/register", methods=["GET", "POST"])
 def register():
@@ -32,7 +38,8 @@ def register():
         db.session.add(user)
         db.session.commit()
         login_user(user)
-        flash(f"ようこそ {user.username} さん.\nユーザー新規登録が完了しました.")
+        flash(f"ようこそ {user.username} さん.")
+        flash(f"{user_message[0]} 成功")
 
         return redirect(url_for("main.lists"))
 
@@ -55,12 +62,13 @@ def login():
 
         if user is not None and user.check_password(password):
             login_user(user)
-            flash(f"ようこそ {user.username} さん.")
+            flash(f"{user_message[1]} 成功")
 
             return redirect(url_for("main.lists"))
 
         # Formバリデーション:True userのIF判定:False
-        flash("ログイン認証エラー:\nユーザー名またはパスワードをご確認ください.\n")
+        flash(f"{user_message[1]} 認証エラー")
+        flash("ユーザー名またはパスワードをご確認ください.")
 
     # GETまたはFormバリデーション:False
     return render_template(
@@ -74,6 +82,6 @@ def login():
 @login_required
 def logout():
     logout_user()
-    flash("ログアウト完了しました.")
+    flash(f"{user_message[2]} 成功")
 
     return redirect(url_for("auth.login"))

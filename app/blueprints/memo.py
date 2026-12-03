@@ -21,6 +21,12 @@ render_list = [
     "memo/edit.html",
 ]
 
+user_message = [
+    "用語新規作成",
+    "用語編集",
+    "用語削除",
+]
+
 
 @memo_bp.route("/new", methods=["GET", "POST"])
 @login_required
@@ -40,7 +46,7 @@ def new_index():
         )
         db.session.add(memo)
         db.session.commit()
-        flash("新規作成しました.")
+        flash(f"{user_message[0]} 成功")
 
         return redirect(url_for("main.lists"))
 
@@ -70,7 +76,7 @@ def edit_memo(memo_id):
         memo.close_date = form.close_date.data
         memo.select_category = form.select_category.data
         db.session.commit()
-        flash("編集完了しました.")
+        flash(f"{user_message[1]} 成功")
 
         return redirect(url_for("main.lists"))
 
@@ -92,6 +98,6 @@ def delete_memo(memo_id):
 
     db.session.delete(memo)
     db.session.commit()
-    flash("削除完了しました.")
+    flash(f"{user_message[2]} 成功")
 
     return redirect(url_for("main.lists"))
