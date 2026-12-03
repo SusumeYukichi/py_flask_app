@@ -44,8 +44,8 @@ def input_file():
     return render_template(
         render_list[1],
         header_message=header_list[1],
-        file_content=file_obj,
-        character_count=count_obj,
+        file_obj=file_obj,
+        count_obj=count_obj,
     )
 
 
