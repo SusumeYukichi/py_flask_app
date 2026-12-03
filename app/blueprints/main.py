@@ -1,9 +1,7 @@
 from flask import Blueprint, render_template
-from flask_login import current_user, login_required
+from flask_login import login_required
 
-from ..extensions import db
 from ..forms import InputForm
-from ..models import Memo
 from ..services import main, text_processing
 
 # url_prefix不要:('/')
@@ -69,9 +67,8 @@ def lists():
 @main_bp.route("/details")
 @login_required
 def lists_details():
-    memo_table = db.session.scalars(
-        db.select(Memo).filter_by(user_id=current_user.id).order_by(Memo.id.asc())
-    ).all()
+
+    memo_table = main.get_memo_table()
 
     return render_template(
         render_list[3],
@@ -85,9 +82,7 @@ def lists_details():
 def lists_delete():
     form = InputForm()
 
-    memo_table = db.session.scalars(
-        db.select(Memo).filter_by(user_id=current_user.id).order_by(Memo.id.asc())
-    ).all()
+    memo_table = main.get_memo_table()
 
     return render_template(
         render_list[4],
