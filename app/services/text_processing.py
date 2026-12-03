@@ -96,12 +96,9 @@ def get_regex_obj():
 
 
 # ========================================
-# 抽出結果のテキスト保存
-
-
+# データ整形結果
 def get_save_obj():
-    regex_obj = get_regex_obj()
-    save_obj = "\n".join(regex_obj)
+    save_obj = get_replace_obj()
 
     return save_obj
 
@@ -112,4 +109,5 @@ def write_file(save_obj):
     save_dir, save_path = get_save_dir(root_dir)
     save_dir.mkdir(parents=True, exist_ok=True)
     save_path.write_text(save_obj, encoding="utf-8")
+
     current_app.logger.info("ファイル保存が完了しました.")
