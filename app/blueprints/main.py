@@ -25,12 +25,20 @@ header_list = [
     "用語削除画面",
 ]
 
+render_list = [
+    "main/index.html",
+    "text_processing/input.html",
+    "memo/lists.html",
+    "memo/details.html",
+    "memo/delete.html",
+]
+
 
 @main_bp.route("/")
 def index():
 
     return render_template(
-        "main/index.html",
+        render_list[0],
         header_message=header_list[0],
     )
 
@@ -41,7 +49,7 @@ def input_file():
     count_obj = len(file_obj)
 
     return render_template(
-        "text_processing/input.html",
+        render_list[1],
         header_message=header_list[1],
         file_content=file_obj,
         character_count=count_obj,
@@ -57,7 +65,7 @@ def lists():
     memo_count = get_count_memo_number()
 
     return render_template(
-        "memo/lists.html",
+        render_list[2],
         header_message=header_list[2],
         memo_lists=memo_table,
         categories=memo_categories,
@@ -69,15 +77,11 @@ def lists():
 @login_required
 def lists_details():
     memo_table = db.session.scalars(
-        db.select(Memo)
-        .filter_by(
-            user_id=current_user.id,
-        )
-        .order_by(Memo.id.asc())
+        db.select(Memo).filter_by(user_id=current_user.id).order_by(Memo.id.asc())
     ).all()
 
     return render_template(
-        "memo/details.html",
+        render_list[3],
         header_message=header_list[3],
         memo_lists=memo_table,
     )
@@ -89,15 +93,11 @@ def lists_delete():
     form = InputForm()
 
     memo_table = db.session.scalars(
-        db.select(Memo)
-        .filter_by(
-            user_id=current_user.id,
-        )
-        .order_by(Memo.id.asc())
+        db.select(Memo).filter_by(user_id=current_user.id).order_by(Memo.id.asc())
     ).all()
 
     return render_template(
-        "memo/delete.html",
+        render_list[4],
         header_message=header_list[4],
         form=form,
         memo_lists=memo_table,

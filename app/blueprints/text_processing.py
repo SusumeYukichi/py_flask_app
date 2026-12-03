@@ -13,6 +13,11 @@ header_list = [
     "用語抽出画面",
 ]
 
+render_list = [
+    "text_processing/replace.html",
+    "text_processing/regex.html",
+]
+
 
 @txt_bp.route("/replace")
 def get_replace():
@@ -23,7 +28,7 @@ def get_replace():
     text_processing.write_file(save_obj)
 
     return render_template(
-        "text_processing/replace.html",
+        render_list[0],
         header_message=header_list[0],
         replace_obj=replace_obj,
     )
@@ -36,7 +41,7 @@ def get_regex():
     set_count_obj = len(set(regex_obj))
 
     return render_template(
-        "text_processing/regex.html",
+        render_list[1],
         header_message=header_list[1],
         regex_list=regex_obj,
         word_count=set_count_obj,

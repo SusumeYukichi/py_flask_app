@@ -16,6 +16,11 @@ header_list = [
     "用語編集(更新)画面",
 ]
 
+render_list = [
+    "memo/new.html",
+    "memo/edit.html",
+]
+
 
 @memo_bp.route("/new", methods=["GET", "POST"])
 @login_required
@@ -41,7 +46,7 @@ def new_index():
 
     # GETまたはPOST:バリデーションFalse
     return render_template(
-        "memo/new.html",
+        render_list[0],
         header_message=header_list[0],
         form=form,
     )
@@ -51,10 +56,7 @@ def new_index():
 @login_required
 def edit_memo(memo_id):
     memo = db.first_or_404(
-        db.select(Memo).filter_by(
-            id=memo_id,
-            user_id=current_user.id,
-        )
+        db.select(Memo).filter_by(id=memo_id, user_id=current_user.id)
     )
 
     form = InputForm(obj=memo)
@@ -74,7 +76,7 @@ def edit_memo(memo_id):
 
     # GETまたはPOST:バリデーションFalse
     return render_template(
-        "memo/edit.html",
+        render_list[1],
         header_message=header_list[1],
         form=form,
     )
@@ -85,10 +87,7 @@ def edit_memo(memo_id):
 def delete_memo(memo_id):
 
     memo = db.first_or_404(
-        db.select(Memo).filter_by(
-            id=memo_id,
-            user_id=current_user.id,
-        )
+        db.select(Memo).filter_by(id=memo_id, user_id=current_user.id)
     )
 
     db.session.delete(memo)

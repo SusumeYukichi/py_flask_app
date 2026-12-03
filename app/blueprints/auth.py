@@ -16,13 +16,17 @@ header_list = [
     "ログイン画面",
 ]
 
+render_list = [
+    "auth/register.html",
+    "auth/login.html",
+]
+
 
 @auth_bp.route("/register", methods=["GET", "POST"])
 def register():
     form = SignUpForm()
     if form.validate_on_submit():
-        username = form.username.data
-        password = form.password.data
+        username, password = form.username.data, form.password.data
         user = User(username=username)
         user.set_password(password)
         db.session.add(user)
@@ -34,7 +38,7 @@ def register():
 
     # GETまたはPOST:バリデーションFalse
     return render_template(
-        "auth/register.html",
+        render_list[0],
         header_message=header_list[0],
         form=form,
     )
@@ -44,8 +48,7 @@ def register():
 def login():
     form = LoginForm()
     if form.validate_on_submit():
-        username = form.username.data
-        password = form.password.data
+        username, password = form.username.data, form.password.data
         user = db.session.scalar(
             db.select(User).filter_by(username=username),
         )
@@ -61,7 +64,7 @@ def login():
 
     # GETまたはFormバリデーション:False
     return render_template(
-        "auth/login.html",
+        render_list[1],
         header_message=header_list[1],
         form=form,
     )
