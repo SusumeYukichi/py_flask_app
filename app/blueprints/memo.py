@@ -31,23 +31,11 @@ user_message = [
 @memo_bp.route("/new", methods=["GET", "POST"])
 @login_required
 def new_index():
-    form = InputForm()
-
+    form, memo = get_new_index()
     if form.validate_on_submit():
-        memo = Memo(
-            input_date=form.input_date.data,
-            subject=form.subject.data,
-            category=form.category.data,
-            content=form.content.data,
-            level_radio=form.level_radio.data,
-            close_date=form.close_date.data,
-            select_category=form.select_category.data,
-            user_id=current_user.id,
-        )
         db.session.add(memo)
         db.session.commit()
         flash(f"{user_message[0]} 成功")
-
         return redirect(url_for("main.lists"))
 
     # GETまたはPOST:バリデーションFalse
@@ -61,6 +49,7 @@ def new_index():
 @memo_bp.route("/edit/<int:memo_id>", methods=["GET", "POST"])
 @login_required
 def edit_memo(memo_id):
+
     memo = db.first_or_404(
         db.select(Memo).filter_by(id=memo_id, user_id=current_user.id)
     )
@@ -101,3 +90,22 @@ def delete_memo(memo_id):
     flash(f"{user_message[2]} 成功")
 
     return redirect(url_for("main.lists"))
+
+
+# ========================================
+# 機能の集約
+def get_new_index():
+    form = InputForm()
+
+    memo = Memo(
+        input_date=form.input_date.data,
+        subject=form.subject.data,
+        category=form.category.data,
+        content=form.content.data,
+        level_radio=form.level_radio.data,
+        close_date=form.close_date.data,
+        select_category=form.select_category.data,
+        user_id=current_user.id,
+    )
+
+    return form, memo
