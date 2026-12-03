@@ -1,4 +1,3 @@
-import logging
 from pathlib import Path
 
 from flask import Flask, render_template
@@ -13,8 +12,14 @@ from .extensions import csrf, db, login_manager, migrate
 from .filters import register_filters
 
 message_list = [
+    "認証",
+    "エラー内容",
     "ステータスコード:404",
     "お探しのページは見つかりませんでした.",
+]
+
+render_list = [
+    "error/404.html",
 ]
 
 
@@ -26,8 +31,6 @@ def create_app(config_class=Config):
         __name__,
         instance_path=str(APP_DIR / "instance"),
     )
-
-    app.logger.setLevel(logging.INFO)
 
     app.config.from_object(config_class)
 
@@ -49,19 +52,18 @@ def create_app(config_class=Config):
 
     login_manager.init_app(app)
     login_manager.login_view = "auth.login"
-    login_manager.login_message = "ログイン認証エラー:\n再ログインしてください."
+    login_manager.login_message = f"{message_list[0]} エラー 再ログインしてください."
     login_manager.user_loader(load_user)
 
     # エラーハンドラー
     @app.errorhandler(404)
     def show_404_page(error):
-        msg = error.description
-        print("404エラー内容:", msg)
+        print(f"{message_list[1]}\n{error.description}")
 
         return render_template(
-            "error/404.html",
-            header_message=message_list[0],
-            error_message=message_list[1],
+            render_list[0],
+            header_message=message_list[2],
+            error_message=message_list[-1],
         ), 404
 
     return app
