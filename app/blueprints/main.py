@@ -44,7 +44,7 @@ def input_file():
     return render_template(
         render_list[1],
         header_message=header_list[1],
-        file_obj=file_obj,
+        obj=file_obj,
         count_obj=count_obj,
     )
 
@@ -60,7 +60,7 @@ def lists():
         header_message=header_list[2],
         memo_lists=memo_table,
         categories=memo_categories,
-        memo_count=memo_count,
+        count_obj=memo_count,
     )
 
 
