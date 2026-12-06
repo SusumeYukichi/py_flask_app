@@ -20,7 +20,6 @@ class TestFormInputForm:
                 "category": "カテゴリのテスト",
                 "content": "1行目\n2行目",
                 "level_radio": "medium",
-                "close_date": "2026-08-09",
                 "select_category": "organize",
             },
         ):
@@ -53,18 +52,7 @@ class TestFormInputForm:
                 RadioField,
             )
 
-            assert isinstance(
-                form.close_date,
-                DateField,
-            )
-
             assert form.input_date.data == date(
-                2026,
-                8,
-                9,
-            )
-
-            assert form.close_date.data == date(
                 2026,
                 8,
                 9,

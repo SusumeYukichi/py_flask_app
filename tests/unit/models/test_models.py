@@ -17,7 +17,6 @@ class TestModelMemo:
             "category",
             "content",
             "level_radio",
-            "close_date",
             "select_category",
             "user_id",
         ]

@@ -32,7 +32,6 @@ class TestMemoViews:
                 "category": "テストカテゴリ",
                 "content": "新規登録の結合テスト",
                 "level_radio": "medium",
-                "close_date": "2026-08-11",
                 "select_category": "organize",
             },
         )
@@ -86,11 +85,6 @@ class TestMemoViews:
                 subject="テスト",
                 category="Python",
                 content="編集前",
-                close_date=date(
-                    2026,
-                    8,
-                    10,
-                ),
                 select_category="整理",
                 user_id=user_id,
             )
@@ -136,11 +130,6 @@ class TestMemoViews:
                 subject="一覧表示テスト",
                 category="テストカテゴリ",
                 content="一覧表示の結合テスト",
-                close_date=date(
-                    2026,
-                    8,
-                    10,
-                ),
                 select_category="整理",
                 user_id=user_id,
             )

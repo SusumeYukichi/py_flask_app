@@ -5,10 +5,7 @@ from app.models import Memo, User
 
 
 class TestModelCommit:
-    def test_users_commit(
-        self,
-        test_app,
-    ):
+    def test_users_commit(self, test_app):
         with test_app.app_context():
             db.create_all()
 
@@ -31,11 +28,6 @@ class TestModelCommit:
                 subject="DB保存テスト",
                 category="DB保存カテゴリ保存テスト",
                 content="DB保存内容保存テスト",
-                close_date=date(
-                    2026,
-                    8,
-                    10,
-                ),
                 select_category="整理",
                 user_id=user_id,
             )
@@ -85,11 +77,6 @@ class TestModelCommit:
                 subject="DB保存テスト",
                 category="DB保存カテゴリ保存テスト",
                 content="DB保存内容保存テスト",
-                close_date=date(
-                    2026,
-                    8,
-                    10,
-                ),
                 select_category="整理",
                 user_id=user_id,
             )
@@ -123,10 +110,7 @@ class TestModelCommit:
 
             assert updated_memo.user_id == users.id
 
-    def test_users_delate_commit(
-        self,
-        test_app,
-    ):
+    def test_users_delate_commit(self, test_app):
         with test_app.app_context():
             db.create_all()
 
@@ -148,11 +132,6 @@ class TestModelCommit:
                 subject="DB保存テスト",
                 category="DB保存カテゴリ保存テスト",
                 content="DB保存内容保存テスト",
-                close_date=date(
-                    2026,
-                    8,
-                    10,
-                ),
                 select_category="整理",
                 user_id=user_id,
             )
