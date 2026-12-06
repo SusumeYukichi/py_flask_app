@@ -42,6 +42,7 @@
                 <thead>
                     <tr>
                         <th>No.</th>
+                        <th>用語</th>
                         <th>-</th>
                         <th>-</th>
                     </tr>
@@ -50,6 +51,7 @@
                     {% for memo in memo_lists %}
                         <tr>
                             <td>{{ loop.index }}</td>
+                            <td>{{ memo.category | capitalize_if_lower }}</td>
                             <td>
                                 <a href="{{ url_for('memo.edit_memo', memo_id=memo.id) }}"
                                    class="memo button">編集</a>

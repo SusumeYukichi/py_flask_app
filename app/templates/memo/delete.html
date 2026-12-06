@@ -11,14 +11,12 @@
                 <thead>
                     <tr>
                         <th>No.</th>
-                        <th>用語</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for memo in memo_lists %}
                         <tr>
                             <td>{{ loop.index }}</td>
-                            <td>{{ memo.category | capitalize_if_lower }}</td>
                             <td>
                                 <form method="post"
                                       action="{{ url_for('memo.delete_memo', memo_id=memo.id) }}">
