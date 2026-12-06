@@ -93,16 +93,6 @@ class InputForm(FlaskForm):
         },
     )
 
-    close_date = DateField(
-        "用語更新予定日",
-        validators=[
-            DataRequired(
-                message="日付は入力必須です.",
-            ),
-        ],
-        format="%Y-%m-%d",
-    )
-
     submit = SubmitField(
         "実行",
         render_kw={"class": "submit button"},

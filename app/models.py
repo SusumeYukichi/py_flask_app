@@ -42,11 +42,6 @@ class Memo(db.Model):
         default="medium",
     )
 
-    close_date = db.Column(
-        db.Date,
-        nullable=False,
-    )
-
     select_category = db.Column(
         db.String(10),
         nullable=False,

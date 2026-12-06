@@ -65,7 +65,6 @@ def edit_memo(memo_id):
         memo.category = form.category.data
         memo.content = form.content.data
         memo.level_radio = form.level_radio.data
-        memo.close_date = form.close_date.data
         memo.select_category = form.select_category.data
         db.session.commit()
         flash(f"{user_message[1]} 成功")
@@ -107,7 +106,6 @@ def get_new_index():
         category=form.category.data,
         content=form.content.data,
         level_radio=form.level_radio.data,
-        close_date=form.close_date.data,
         select_category=form.select_category.data,
         user_id=current_user.id,
     )
