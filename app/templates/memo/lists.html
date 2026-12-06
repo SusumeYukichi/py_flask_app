@@ -24,24 +24,9 @@
 {% endblock %}
 
 {% block content %}
-    {% if memo_lists %}
-        <div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>登録用語一覧</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for memo in memo_lists %}
-                        <tr>
-                            <td>{{ loop.index }}. {{ memo.category }}</td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    {% endif %}
+    <div>
+        <h1>アプリケーションを終了する場合は，終了を押してください.</h1>
+    </div>
 {% endblock %}
 
 {% block script %}{% endblock %}
