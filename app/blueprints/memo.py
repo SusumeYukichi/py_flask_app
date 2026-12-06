@@ -52,8 +52,8 @@ def new_index():
 @login_required
 def edit_memo(memo_id):
 
-    db_obj = db.select(Memo).filter_by(id=memo_id, user_id=current_user.id)
-    memo = db.first_or_404(db_obj)
+    memos = Memo.query.filter(id=memo_id, user_id=current_user.id)
+    memo = db.first_or_404(memos)
 
     form = InputForm(obj=memo)
 
@@ -82,8 +82,8 @@ def edit_memo(memo_id):
 @login_required
 def delete_memo(memo_id):
 
-    db_obj = db.select(Memo).filter_by(id=memo_id, user_id=current_user.id)
-    memo = db.first_or_404(db_obj)
+    memos = Memo.query.filter(id=memo_id, user_id=current_user.id)
+    memo = db.first_or_404(memos)
 
     db.session.delete(memo)
     db.session.commit()

@@ -5,10 +5,7 @@ from app.models import Memo, User
 
 
 class TestMemoViews:
-    def test_new_index_views(
-        self,
-        test_app,
-    ):
+    def test_new_index_views(self, test_app):
         with test_app.app_context():
             db.create_all()
 
@@ -44,9 +41,7 @@ class TestMemoViews:
 
         with test_app.app_context():
             saved_memo = db.session.execute(
-                db.select(Memo).where(
-                    Memo.subject == "新規登録テスト",
-                )
+                db.select(Memo).where(Memo.subject == "新規登録テスト")
             ).scalar_one_or_none()
 
             assert saved_memo is not None
@@ -60,10 +55,7 @@ class TestMemoViews:
             assert saved_memo.category == "テストカテゴリ"
             assert saved_memo.content == "新規登録の結合テスト"
 
-    def test_edit_memo_views(
-        self,
-        test_app,
-    ):
+    def test_edit_memo_views(self, test_app):
         with test_app.app_context():
             db.create_all()
 
@@ -113,10 +105,7 @@ class TestMemoViews:
 
             assert response.status_code == 200
 
-    def test_delete_memo_views(
-        self,
-        test_app,
-    ):
+    def test_delete_memo_views(self, test_app):
         with test_app.app_context():
             db.create_all()
 
@@ -168,9 +157,6 @@ class TestMemoViews:
         assert response.status_code == 302
 
         with test_app.app_context():
-            deleted_memo = db.session.get(
-                Memo,
-                memo_id,
-            )
+            deleted_memo = db.session.get(Memo, memo_id)
 
             assert deleted_memo is None
