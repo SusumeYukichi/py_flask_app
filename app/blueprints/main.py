@@ -53,14 +53,12 @@ def input_file():
 @login_required
 def lists():
 
-    memo_table, memo_categories, memo_count = main.get_memo_list()
+    memo_table = main.get_memo_list()
 
     return render_template(
         render_list[2],
         header_message=header_list[2],
         memo_lists=memo_table,
-        categories=memo_categories,
-        count_obj=memo_count,
     )
 
 

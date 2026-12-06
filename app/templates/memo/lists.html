@@ -24,25 +24,12 @@
 {% endblock %}
 
 {% block content %}
-    <div>
-        <p>
-            現在の登録用語数は
-            <span>{{ count_obj }}</span>
-            件です.
-            <br>
-            登録用語は
-            <span>{{ categories | map("capitalize_if_lower") | unique | sort | join(" | ") }}</span>
-            です.
-        </p>
-        <hr>
-    </div>
     {% if memo_lists %}
         <div>
             <table>
                 <thead>
                     <tr>
                         <th>No.</th>
-                        <th>用語</th>
                         <th>-</th>
                         <th>-</th>
                     </tr>
@@ -51,7 +38,6 @@
                     {% for memo in memo_lists %}
                         <tr>
                             <td>{{ loop.index }}</td>
-                            <td>{{ memo.category | capitalize_if_lower }}</td>
                             <td>
                                 <a href="{{ url_for('memo.edit_memo', memo_id=memo.id) }}"
                                    class="memo button">編集</a>

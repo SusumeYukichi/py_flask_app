@@ -4,11 +4,7 @@ from bs4 import BeautifulSoup
 
 
 class TestMainViews:
-    def test_read_txt_views(
-        self,
-        integration_client,
-        test_app,
-    ):
+    def test_read_txt_views(self, integration_client, test_app):
         response = integration_client.get("/input")
 
         assert response.status_code == 200
@@ -27,16 +23,9 @@ class TestMainViews:
 
         assert input_text != ""
 
-        assert isinstance(
-            input_text,
-            str,
-        )
+        assert isinstance(input_text, str)
 
-    def test_read_html_views(
-        self,
-        integration_client,
-        test_app,
-    ):
+    def test_read_html_views(self, integration_client, test_app):
 
         file_path = Path(test_app.root_path) / "text_files" / "input" / "input.txt"
 
@@ -46,10 +35,7 @@ class TestMainViews:
 
         assert response.status_code == 200
 
-        soup = BeautifulSoup(
-            response.text,
-            "html.parser",
-        )
+        soup = BeautifulSoup(response.text, "html.parser")
 
         input_element = soup.select_one(".bs4-input-text")
 
@@ -57,10 +43,7 @@ class TestMainViews:
 
         assert input_txt.strip() == input_element.get_text().strip()
 
-    def test_check_html_views(
-        self,
-        integration_client,
-    ):
+    def test_check_html_views(self, integration_client):
         response = integration_client.get("/input")
 
         html = response.get_data(as_text=True)
@@ -73,10 +56,7 @@ class TestMainViews:
         # 末尾付近
         assert "配信します。" in html
 
-    def test_lists_views(
-        self,
-        test_app,
-    ):
+    def test_lists_views(self, test_app):
         from app.extensions import db
         from app.models import User
 
@@ -84,10 +64,7 @@ class TestMainViews:
 
         with test_app.app_context():
             db.create_all()
-            user = User(
-                username="test",
-                password="test",
-            )
+            user = User(username="test", password="test")
 
             db.session.add(user)
             db.session.commit()
