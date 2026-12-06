@@ -10,7 +10,10 @@
             <table>
                 <thead>
                     <tr>
+                        <th>No.</th>
+                        <th>用語作成日</th>
                         <th>登録用語一覧</th>
+                        <th>詳細</th>
                         <th>-</th>
                         <th>-</th>
                     </tr>
@@ -18,7 +21,10 @@
                 <tbody>
                     {% for memo in memo_lists %}
                         <tr>
-                            <td>{{ loop.index }}. {{ memo.category }}</td>
+                            <td>{{ loop.index }}.</td>
+                            <td>{{ memo.input_date }}</td>
+                            <td>{{ memo.category }}</td>
+                            <td>{{ memo.content }}</td>
                             <td>
                                 <a href="{{ url_for('memo.edit_memo', memo_id=memo.id) }}"
                                    class="memo button">編集</a>
@@ -31,26 +37,5 @@
                 </tbody>
             </table>
         </div>
-    {% endif %}
-    {% if memo_lists %}
-        {% for group in memo_lists | groupby("input_date") %}
-            <h2>作成日:{{ group.grouper | jp_weekly }}</h2>
-            <div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>内容</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for memo in group.list %}
-                            <tr>
-                                <td class="memo-content">{{ memo.content | capitalize_first_line }}</td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        {% endfor %}
     {% endif %}
 {% endblock %}
