@@ -6,6 +6,33 @@
 
 {% block content %}
     {% if memo_lists %}
+        <div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>登録用語一覧</th>
+                        <th>-</th>
+                        <th>-</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for memo in memo_lists %}
+                        <tr>
+                            <td>{{ loop.index }}. {{ memo.category }}</td>
+                            <td>
+                                <a href="{{ url_for('memo.edit_memo', memo_id=memo.id) }}"
+                                   class="memo button">編集</a>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('main.lists_delete') }}" class="submit button">削除</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+    {% if memo_lists %}
         {% for group in memo_lists | groupby("close_date") %}
             <h2>{{ group.grouper | jp_weekly }}</h2>
             <div>

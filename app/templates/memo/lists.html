@@ -29,22 +29,13 @@
             <table>
                 <thead>
                     <tr>
-                        <th>No.</th>
-                        <th>-</th>
-                        <th>-</th>
+                        <th>登録用語一覧</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for memo in memo_lists %}
                         <tr>
                             <td>{{ loop.index }}. {{ memo.category }}</td>
-                            <td>
-                                <a href="{{ url_for('memo.edit_memo', memo_id=memo.id) }}"
-                                   class="memo button">編集</a>
-                            </td>
-                            <td>
-                                <a href="{{ url_for('main.lists_delete') }}" class="submit button">削除</a>
-                            </td>
                         </tr>
                     {% endfor %}
                 </tbody>
