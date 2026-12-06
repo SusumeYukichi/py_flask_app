@@ -51,8 +51,13 @@ def new_index():
 @memo_bp.route("/edit/<int:memo_id>", methods=["GET", "POST"])
 @login_required
 def edit_memo(memo_id):
+    id, user_id = memo_id, current_user.id
 
-    memos = Memo.query.filter(id=memo_id, user_id=current_user.id)
+    memos = db.select(Memo).where(
+        Memo.id == id,
+        Memo.user_id == user_id,
+    )
+
     memo = db.first_or_404(memos)
 
     form = InputForm(obj=memo)
@@ -81,8 +86,13 @@ def edit_memo(memo_id):
 @memo_bp.route("/delete/<int:memo_id>", methods=["POST"])
 @login_required
 def delete_memo(memo_id):
+    id, user_id = memo_id, current_user.id
 
-    memos = Memo.query.filter(id=memo_id, user_id=current_user.id)
+    memos = db.select(Memo).where(
+        Memo.id == id,
+        Memo.user_id == user_id,
+    )
+
     memo = db.first_or_404(memos)
 
     db.session.delete(memo)
