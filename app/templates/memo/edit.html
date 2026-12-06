@@ -9,7 +9,6 @@
     <form method="post" novalidate>
         {{ form.csrf_token }}
         {{ render_field(form.content) }}
-        {{ render_field(form.close_date) }}
         {{ form.submit() }}
     </form>
 {% endblock %}
