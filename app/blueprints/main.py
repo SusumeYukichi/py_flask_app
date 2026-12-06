@@ -2,7 +2,8 @@ from flask import Blueprint, render_template
 from flask_login import login_required
 
 from ..forms import InputForm
-from ..services import main, text_processing
+from ..models import Memo
+from ..services import text_processing
 
 # url_prefix不要:('/')
 main_bp = Blueprint(
@@ -53,12 +54,12 @@ def input_file():
 @login_required
 def lists():
 
-    memo_table = main.get_memo_list()
+    memos = Memo.query.all()
 
     return render_template(
         render_list[2],
         header_message=header_list[2],
-        memo_lists=memo_table,
+        memo_lists=memos,
     )
 
 
@@ -66,12 +67,12 @@ def lists():
 @login_required
 def lists_details():
 
-    memo_table = main.get_memo_table()
+    memos = Memo.query.all()
 
     return render_template(
         render_list[3],
         header_message=header_list[3],
-        memo_lists=memo_table,
+        memo_lists=memos,
     )
 
 
@@ -80,11 +81,11 @@ def lists_details():
 def lists_delete():
     form = InputForm()
 
-    memo_table = main.get_memo_table()
+    memos = Memo.query.all()
 
     return render_template(
         render_list[4],
         header_message=header_list[4],
         form=form,
-        memo_lists=memo_table,
+        memo_lists=memos,
     )
