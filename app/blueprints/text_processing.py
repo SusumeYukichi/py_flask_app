@@ -22,6 +22,10 @@ render_list = [
 @txt_bp.route("/replace")
 def get_replace():
 
+    message_list = [
+        "<改行表示結果>",
+    ]
+
     replace_obj = text_processing.get_replace_obj()
 
     save_obj = text_processing.get_save_obj()
@@ -29,6 +33,7 @@ def get_replace():
 
     return render_template(
         render_list[0],
+        message_list=message_list,
         header_message=header_list[0],
         obj=replace_obj,
     )
@@ -37,11 +42,16 @@ def get_replace():
 @txt_bp.route("/regex")
 def get_regex():
 
+    message_list = [
+        "<用語抽出結果 (重複削除済)>",
+    ]
+
     regex_obj = text_processing.get_regex_obj()
     set_count_obj = len(set(regex_obj))
 
     return render_template(
         render_list[1],
+        message_list=message_list,
         header_message=header_list[1],
         list_obj=regex_obj,
         count_obj=set_count_obj,

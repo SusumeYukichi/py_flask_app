@@ -7,11 +7,8 @@
 {% block header %}
     {{ super() }}
     <div>
-        <p class="app-count-up">
-            抽出結果(重複削除後)は
-            <span>{{ count_obj }}</span>
-            件です.
-        </p>
+        <p>{{ message_list.0 }}</p>
+        <p class="app-count-up">用語数:<span>{{ count_obj }}</span></p>
     </div>
 {% endblock %}
 
@@ -22,13 +19,13 @@
                 <thead>
                     <tr>
                         <th>No.</th>
-                        <th>用語(.txt)</th>
+                        <th>用語</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for obj in list_obj | sort | unique %}
                         <tr>
-                            <td>{{ loop.index }}</td>
+                            <td>{{ loop.index }}.</td>
                             <td>{{ obj }}</td>
                         </tr>
                     {% endfor %}
