@@ -9,13 +9,6 @@
     <form method="post" novalidate>
         {{ form.csrf_token }}
         {{ render_field(form.input_date) }}
-        {{ render_field(form.subject) }}
-        {{ render_field(form.select_category) }}
-        {{ render_field(form.level_radio.label) }}
-        {% for sub_radio_field in form.level_radio %}
-            {{ sub_radio_field.label }}
-            {{ sub_radio_field }}
-        {% endfor %}
         {{ render_field(form.category) }}
         {{ render_field(form.content) }}
         {{ form.submit() }}
