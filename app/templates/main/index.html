@@ -18,6 +18,14 @@
     </div>
 {% endblock %}
 
+{% block content %}
+    <div>
+        {% for message in message_list %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    </div>
+{% endblock %}
+
 {% block script %}{% endblock %}
 
 {% block footer %}{% endblock %}

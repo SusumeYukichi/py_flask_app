@@ -31,8 +31,16 @@ render_list = [
 @main_bp.route("/")
 def index():
 
+    message_list = [
+        "アプリケーションを開始する場合は認証してください.",
+        "<認証機能一覧>",
+        "1.ログイン:\nアカウント認証",
+        "2.新規作成:\nアカウント登録",
+    ]
+
     return render_template(
         render_list[0],
+        message_list=message_list,
         header_message=header_list[0],
     )
 
