@@ -9,7 +9,6 @@ from .blueprints.memo import memo_bp
 from .blueprints.text_processing import txt_bp
 from .config import Config
 from .extensions import csrf, db, login_manager, migrate
-from .filters import register_filters
 
 message_list = [
     "認証",
@@ -47,8 +46,6 @@ def create_app(config_class=Config):
     app.register_blueprint(auth_bp)
     app.register_blueprint(memo_bp)
     app.register_blueprint(txt_bp)
-
-    register_filters(app)
 
     login_manager.init_app(app)
     login_manager.login_view = "auth.login"
