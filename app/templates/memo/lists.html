@@ -25,7 +25,9 @@
 
 {% block content %}
     <div>
-        <h1>アプリケーションを終了する場合は，終了を押してください.</h1>
+        {% for message in message_list %}
+            <p>{{ message }}</p>
+        {% endfor %}
     </div>
 {% endblock %}
 

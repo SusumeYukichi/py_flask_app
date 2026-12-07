@@ -54,9 +54,18 @@ def input_file():
 @login_required
 def lists():
 
+    message_list = [
+        "<機能一覧>",
+        "1.用語作成:\nIT用語の登録",
+        "2.内容確認:\n登録内容の詳細確認",
+        "3.input.txt:\nテキストファイルの取得",
+        "アプリケーションを終了する場合は，終了を押してください.",
+    ]
+
     return render_template(
         render_list[2],
         header_message=header_list[2],
+        message_list=message_list,
     )
 
 
