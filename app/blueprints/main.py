@@ -73,11 +73,16 @@ def lists():
 @login_required
 def lists_details():
 
+    message_list = [
+        "<登録用語一覧>",
+    ]
+
     memos = Memo.query.all()
 
     return render_template(
         render_list[3],
         header_message=header_list[3],
+        message_list=message_list,
         memo_lists=memos,
     )
 
