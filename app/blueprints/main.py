@@ -42,9 +42,14 @@ def input_file():
     file_obj = text_processing.get_file_obj()
     count_obj = len(file_obj)
 
+    message_list = [
+        "<ファイル取得結果>",
+    ]
+
     return render_template(
         render_list[1],
         header_message=header_list[1],
+        message_list=message_list,
         obj=file_obj,
         count_obj=count_obj,
     )
