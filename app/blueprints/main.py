@@ -82,9 +82,9 @@ def main_page():
     )
 
 
-@main_bp.route("/details")
+@main_bp.route("/lists")
 @login_required
-def lists_details():
+def lists_page():
 
     message_list = [
         "<登録用語一覧>",
