@@ -58,19 +58,13 @@ class TestFormInputForm:
             category_length = next(
                 validator
                 for validator in form.my_word.validators
-                if isinstance(
-                    validator,
-                    Length,
-                )
+                if isinstance(validator, Length)
             )
 
             content_length = next(
                 validator
                 for validator in form.content.validators
-                if isinstance(
-                    validator,
-                    Length,
-                )
+                if isinstance(validator, Length)
             )
 
             assert category_length.max == 25
@@ -199,15 +193,9 @@ class TestFormSignUpForm:
             assert form.username.data == "new_test_user"
             assert form.password.data == "test"
 
-            assert isinstance(
-                form.username,
-                StringField,
-            )
+            assert isinstance(form.username, StringField)
 
-            assert isinstance(
-                form.password,
-                PasswordField,
-            )
+            assert isinstance(form.password, PasswordField)
 
     def test_error_empty_register(self, test_app):
         with test_app.test_request_context(
@@ -231,10 +219,7 @@ class TestFormSignUpForm:
             password_length = next(
                 validator
                 for validator in form.password.validators
-                if isinstance(
-                    validator,
-                    Length,
-                )
+                if isinstance(validator, Length)
             )
 
             assert password_length.min == 4

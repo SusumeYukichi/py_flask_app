@@ -69,20 +69,14 @@ class TestModelUser:
     def test_id(self):
         table = User.__table__
 
-        assert isinstance(
-            table.c.id.type,
-            Integer,
-        )
+        assert isinstance(table.c.id.type, Integer)
 
         assert table.c.id.primary_key is True
 
     def test_username(self):
         table = User.__table__
 
-        assert isinstance(
-            table.c.username.type,
-            String,
-        )
+        assert isinstance(table.c.username.type, String)
 
         assert table.c.username.type.length == 50
         assert table.c.username.unique is True
@@ -91,10 +85,7 @@ class TestModelUser:
     def test_password(self):
         table = User.__table__
 
-        assert isinstance(
-            table.c.password.type,
-            String,
-        )
+        assert isinstance(table.c.password.type, String)
 
         assert table.c.password.type.length == 120
         assert table.c.password.nullable is False

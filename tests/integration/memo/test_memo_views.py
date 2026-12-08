@@ -60,11 +60,7 @@ class TestMemoViews:
             db.create_all()
 
             memo = Memo(
-                input_date=date(
-                    2026,
-                    8,
-                    10,
-                ),
+                input_date=date(2026, 8, 10),
                 my_word="Python",
                 content="編集前",
                 user_id=user_id,
@@ -103,11 +99,7 @@ class TestMemoViews:
             db.create_all()
 
             memo = Memo(
-                input_date=date(
-                    2026,
-                    8,
-                    10,
-                ),
+                input_date=date(2026, 8, 10),
                 my_word="テストカテゴリ",
                 content="一覧表示の結合テスト",
                 user_id=user_id,

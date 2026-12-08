@@ -22,11 +22,7 @@ class TestModelCommit:
             user_id = users.id
 
             memo = Memo(
-                input_date=date(
-                    2026,
-                    8,
-                    10,
-                ),
+                input_date=date(2026, 8, 10),
                 my_word="DB保存カテゴリ保存テスト",
                 content="DB保存内容保存テスト",
                 user_id=user_id,
@@ -37,17 +33,10 @@ class TestModelCommit:
 
             assert memo.user_id == users.id
 
-            saved_memo = db.session.get(
-                Memo,
-                memo.id,
-            )
+            saved_memo = db.session.get(Memo, memo.id)
 
             assert saved_memo is not None
-            assert saved_memo.input_date == date(
-                2026,
-                8,
-                10,
-            )
+            assert saved_memo.input_date == date(2026, 8, 10)
 
             assert saved_memo.my_word == "DB保存カテゴリ保存テスト"
             assert saved_memo.content == "DB保存内容保存テスト"
@@ -66,11 +55,7 @@ class TestModelCommit:
             user_id = users.id
 
             memo = Memo(
-                input_date=date(
-                    2026,
-                    8,
-                    10,
-                ),
+                input_date=date(2026, 8, 10),
                 my_word="DB保存カテゴリ保存テスト",
                 content="DB保存内容保存テスト",
                 user_id=user_id,
@@ -92,11 +77,7 @@ class TestModelCommit:
             assert updated_memo.my_word == "更新後カテゴリ"
             assert updated_memo.content == "更新後内容"
 
-            assert updated_memo.input_date == date(
-                2026,
-                8,
-                10,
-            )
+            assert updated_memo.input_date == date(2026, 8, 10)
 
             assert updated_memo.user_id == users.id
 
@@ -114,11 +95,7 @@ class TestModelCommit:
 
             user_id = users.id
             memo = Memo(
-                input_date=date(
-                    2026,
-                    8,
-                    10,
-                ),
+                input_date=date(2026, 8, 10),
                 my_word="DB保存カテゴリ保存テスト",
                 content="DB保存内容保存テスト",
                 user_id=user_id,
