@@ -13,7 +13,7 @@ class TestModelMemo:
         assert list(table.columns.keys()) == [
             "id",
             "input_date",
-            "category",
+            "my_word",
             "content",
             "user_id",
         ]
@@ -34,14 +34,13 @@ class TestModelMemo:
 
         assert table.c.input_date.nullable is False
 
-    def test_category(self):
+    def test_my_word(self):
         table = Memo.__table__
 
-        assert isinstance(table.c.category.type, String)
+        assert isinstance(table.c.my_word.type, String)
 
-        assert table.c.category.type.length == 30
-        assert table.c.category.nullable is False
-        assert table.c.category.default.arg == "未分類"
+        assert table.c.my_word.type.length == 30
+        assert table.c.my_word.nullable is False
 
     def test_content(self):
         table = Memo.__table__

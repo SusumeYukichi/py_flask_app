@@ -63,7 +63,7 @@ class TestMemoViews:
                     8,
                     10,
                 ),
-                category="Python",
+                my_word="Python",
                 content="編集前",
                 user_id=user_id,
             )
@@ -106,7 +106,7 @@ class TestMemoViews:
                     8,
                     10,
                 ),
-                category="テストカテゴリ",
+                my_word="テストカテゴリ",
                 content="一覧表示の結合テスト",
                 user_id=user_id,
             )

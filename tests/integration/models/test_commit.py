@@ -25,7 +25,7 @@ class TestModelCommit:
                     8,
                     10,
                 ),
-                category="DB保存カテゴリ保存テスト",
+                my_word="DB保存カテゴリ保存テスト",
                 content="DB保存内容保存テスト",
                 user_id=user_id,
             )
@@ -47,7 +47,7 @@ class TestModelCommit:
                 10,
             )
 
-            assert saved_memo.category == "DB保存カテゴリ保存テスト"
+            assert saved_memo.my_word == "DB保存カテゴリ保存テスト"
             assert saved_memo.content == "DB保存内容保存テスト"
 
     def test_users_update_commit(self, test_app):
@@ -69,7 +69,7 @@ class TestModelCommit:
                     8,
                     10,
                 ),
-                category="DB保存カテゴリ保存テスト",
+                my_word="DB保存カテゴリ保存テスト",
                 content="DB保存内容保存テスト",
                 user_id=user_id,
             )
@@ -79,7 +79,7 @@ class TestModelCommit:
 
             assert memo.user_id == users.id
 
-            memo.category = "更新後カテゴリ"
+            memo.my_word = "更新後カテゴリ"
             memo.content = "更新後内容"
             db.session.commit()
 
@@ -87,7 +87,7 @@ class TestModelCommit:
 
             assert updated_memo is not None
 
-            assert updated_memo.category == "更新後カテゴリ"
+            assert updated_memo.my_word == "更新後カテゴリ"
             assert updated_memo.content == "更新後内容"
 
             assert updated_memo.input_date == date(
@@ -117,7 +117,7 @@ class TestModelCommit:
                     8,
                     10,
                 ),
-                category="DB保存カテゴリ保存テスト",
+                my_word="DB保存カテゴリ保存テスト",
                 content="DB保存内容保存テスト",
                 user_id=user_id,
             )

@@ -17,7 +17,7 @@
                 <tbody>
                     {% for memo in memo_lists %}
                         <tr>
-                            <td>{{ loop.index }}. {{ memo.category }}</td>
+                            <td>{{ loop.index }}. {{ memo.my_word }}</td>
                             <td>
                                 <form method="post"
                                       action="{{ url_for('memo.delete_memo', memo_id=memo.id) }}">

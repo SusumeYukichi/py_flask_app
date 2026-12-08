@@ -24,7 +24,7 @@
                         <tr>
                             <td>{{ loop.index }}.</td>
                             <td>{{ memo.input_date }}</td>
-                            <td>{{ memo.category }}</td>
+                            <td>{{ memo.my_word }}</td>
                             <td>{{ memo.content }}</td>
                             <td>
                                 <a href="{{ url_for('memo.edit_memo', memo_id=memo.id) }}"
