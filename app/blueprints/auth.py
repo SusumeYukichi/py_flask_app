@@ -29,7 +29,7 @@ user_message = [
 
 
 @auth_bp.route("/register", methods=["GET", "POST"])
-def register():
+def get_register():
     form = SignUpForm()
     if form.validate_on_submit():
         username, password = form.username.data, form.password.data
@@ -52,7 +52,7 @@ def register():
 
 
 @auth_bp.route("/login", methods=["GET", "POST"])
-def login():
+def get_login():
     form = LoginForm()
     if form.validate_on_submit():
         username, password = form.username.data, form.password.data
@@ -80,8 +80,8 @@ def login():
 
 @auth_bp.route("/logout")
 @login_required
-def logout():
+def get_logout():
     logout_user()
     flash(f"{user_message[2]} 成功")
 
-    return redirect(url_for("auth.login"))
+    return redirect(url_for("auth.get_login"))

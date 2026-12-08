@@ -48,7 +48,7 @@ def create_app(config_class=Config):
     app.register_blueprint(txt_bp)
 
     login_manager.init_app(app)
-    login_manager.login_view = "auth.login"
+    login_manager.login_view = "auth.get_login"
     login_manager.login_message = f"{message_list[0]} エラー 再ログインしてください."
     login_manager.user_loader(load_user)
 

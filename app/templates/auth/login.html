@@ -6,7 +6,7 @@
 
 {% block content %}
     {% from "form_macro.html" import render_field %}
-    <form method="post" action="{{ url_for('auth.login') }}" novalidate>
+    <form method="post" action="{{ url_for('auth.get_login') }}" novalidate>
         {{ form.csrf_token }}
         {{ render_field(form.username) }}
         {{ render_field(form.password) }}
