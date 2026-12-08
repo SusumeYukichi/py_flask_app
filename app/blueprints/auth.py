@@ -41,7 +41,7 @@ def get_register():
         flash(f"ようこそ {user.username} さん.")
         flash(f"{user_message[0]} 成功")
 
-        return redirect(url_for("main.lists"))
+        return redirect(url_for("main.main_page"))
 
     # GETまたはPOST:バリデーションFalse
     return render_template(
@@ -64,7 +64,7 @@ def get_login():
             login_user(user)
             flash(f"{user_message[1]} 成功")
 
-            return redirect(url_for("main.lists"))
+            return redirect(url_for("main.main_page"))
 
         # Formバリデーション:True userのIF判定:False
         flash(f"{user_message[1]} 認証エラー")

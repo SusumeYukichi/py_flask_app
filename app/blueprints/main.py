@@ -63,9 +63,9 @@ def input_file():
     )
 
 
-@main_bp.route("/lists")
+@main_bp.route("/main")
 @login_required
-def lists():
+def main_page():
 
     message_list = [
         "<機能一覧>",

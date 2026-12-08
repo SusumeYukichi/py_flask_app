@@ -56,7 +56,7 @@ class TestMainViews:
         # 末尾付近
         assert "配信します。" in html
 
-    def test_lists_views(self, test_app):
+    def test_main_page_views(self, test_app):
         from app.extensions import db
         from app.models import User
 
@@ -76,7 +76,7 @@ class TestMainViews:
             session["_user_id"] = str(user_id)
             session["_fresh"] = True
 
-        response = client.get("/lists")
+        response = client.get("/main")
 
         assert response.status_code == 200, (
             f"テスト失敗：期待値=200、実際値={response.status_code}"

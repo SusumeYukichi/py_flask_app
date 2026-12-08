@@ -38,7 +38,7 @@ def new_memo():
         db.session.commit()
 
         flash(f"{user_message[0]} 成功")
-        return redirect(url_for("main.lists"))
+        return redirect(url_for("main.main_page"))
 
     # GETまたはPOST:バリデーションFalse
     return render_template(
@@ -66,7 +66,7 @@ def edit_memo(memo_id):
         db.session.commit()
         flash(f"{user_message[1]} 成功")
 
-        return redirect(url_for("main.lists"))
+        return redirect(url_for("main.main_page"))
 
     # GETまたはPOST:バリデーションFalse
     return render_template(
@@ -89,7 +89,7 @@ def delete_memo(memo_id):
     db.session.commit()
     flash(f"{user_message[2]} 成功")
 
-    return redirect(url_for("main.lists"))
+    return redirect(url_for("main.main_page"))
 
 
 # ========================================
