@@ -5,6 +5,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from .extensions import db
 
 
+# ======================================
 class Memo(db.Model):
     __tablename__ = "memo_table"
 
@@ -47,6 +48,7 @@ class Memo(db.Model):
     )
 
 
+# ======================================
 class User(UserMixin, db.Model):
     __tablename__ = "users"
 

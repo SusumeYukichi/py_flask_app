@@ -10,6 +10,8 @@ from .blueprints.text_processing import txt_bp
 from .config import Config
 from .extensions import csrf, db, login_manager, migrate
 
+# ======================================
+
 message_list = [
     "認証",
     "エラー内容",
@@ -20,6 +22,8 @@ message_list = [
 render_list = [
     "error/404.html",
 ]
+
+# ======================================
 
 
 def create_app(config_class=Config):

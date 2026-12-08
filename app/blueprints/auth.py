@@ -5,6 +5,8 @@ from ..extensions import db
 from ..forms import LoginForm, SignUpForm
 from ..models import User
 
+# ======================================
+
 auth_bp = Blueprint(
     "auth",
     __name__,
@@ -26,6 +28,8 @@ user_message = [
     "ログイン",
     "ログアウト",
 ]
+
+# ======================================
 
 
 @auth_bp.route("/register", methods=["GET", "POST"])
@@ -49,6 +53,9 @@ def get_register():
         header_message=header_list[0],
         form=form,
     )
+
+
+# ======================================
 
 
 @auth_bp.route("/login", methods=["GET", "POST"])
@@ -76,6 +83,9 @@ def get_login():
         header_message=header_list[1],
         form=form,
     )
+
+
+# ======================================
 
 
 @auth_bp.route("/logout")

@@ -12,6 +12,7 @@ from .extensions import db
 from .models import User
 
 
+# ======================================
 # InputForm
 class InputForm(FlaskForm):
     input_date = DateField(
@@ -64,6 +65,7 @@ class InputForm(FlaskForm):
     )
 
 
+# ======================================
 # LoginForm
 class LoginForm(FlaskForm):
     username = StringField(
@@ -92,6 +94,7 @@ class LoginForm(FlaskForm):
     )
 
 
+# ======================================
 # SignUpForm
 class SignUpForm(LoginForm):
     submit = SubmitField(

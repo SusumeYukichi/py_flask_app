@@ -5,6 +5,8 @@ from ..extensions import db
 from ..forms import InputForm
 from ..models import Memo
 
+# ======================================
+
 memo_bp = Blueprint(
     "memo",
     __name__,
@@ -27,6 +29,8 @@ user_message = [
     "用語削除",
 ]
 
+# ======================================
+
 
 @memo_bp.route("/new", methods=["GET", "POST"])
 @login_required
@@ -46,6 +50,9 @@ def new_memo():
         header_message=header_list[0],
         form=form,
     )
+
+
+# ======================================
 
 
 @memo_bp.route("/edit/<int:memo_id>", methods=["GET", "POST"])
@@ -74,6 +81,9 @@ def edit_memo(memo_id):
         header_message=header_list[1],
         form=form,
     )
+
+
+# ======================================
 
 
 @memo_bp.route("/delete/<int:memo_id>", methods=["POST"])

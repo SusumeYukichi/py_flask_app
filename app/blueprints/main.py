@@ -5,6 +5,8 @@ from ..forms import InputForm
 from ..models import Memo
 from ..services import text_processing
 
+# ======================================
+
 # url_prefix不要:('/')
 main_bp = Blueprint(
     "main",
@@ -29,6 +31,8 @@ render_list = [
     "memo/details.html",
 ]
 
+# ======================================
+
 
 @main_bp.route("/")
 def index():
@@ -47,6 +51,9 @@ def index():
     )
 
 
+# ======================================
+
+
 @main_bp.route("/input")
 def input_file():
     file_obj = text_processing.get_file_obj()
@@ -63,6 +70,9 @@ def input_file():
         obj=file_obj,
         count_obj=count_obj,
     )
+
+
+# ======================================
 
 
 @main_bp.route("/main")
@@ -84,6 +94,9 @@ def main_page():
     )
 
 
+# ======================================
+
+
 @main_bp.route("/lists")
 @login_required
 def lists_page():
@@ -100,6 +113,9 @@ def lists_page():
         message_list=message_list,
         memo_lists=memos,
     )
+
+
+# ======================================
 
 
 @main_bp.route("/delete")

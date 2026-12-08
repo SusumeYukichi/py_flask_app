@@ -2,6 +2,8 @@ from flask import Blueprint, render_template
 
 from ..services import text_processing
 
+# ======================================
+
 txt_bp = Blueprint(
     "txt",
     __name__,
@@ -17,6 +19,8 @@ render_list = [
     "text_processing/replace.html",
     "text_processing/regex.html",
 ]
+
+# ======================================
 
 
 @txt_bp.route("/replace")
@@ -37,6 +41,9 @@ def get_replace():
         header_message=header_list[0],
         obj=replace_obj,
     )
+
+
+# ======================================
 
 
 @txt_bp.route("/regex")
