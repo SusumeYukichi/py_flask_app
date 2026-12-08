@@ -61,11 +61,8 @@ def edit_memo(memo_id):
 
     if form.validate_on_submit():
         memo.input_date = form.input_date.data
-        memo.subject = form.subject.data
         memo.category = form.category.data
         memo.content = form.content.data
-        memo.level_radio = form.level_radio.data
-        memo.select_category = form.select_category.data
         db.session.commit()
         flash(f"{user_message[1]} 成功")
 
@@ -102,11 +99,8 @@ def get_new_index():
 
     memo = Memo(
         input_date=form.input_date.data,
-        subject=form.subject.data,
         category=form.category.data,
         content=form.content.data,
-        level_radio=form.level_radio.data,
-        select_category=form.select_category.data,
         user_id=current_user.id,
     )
 
