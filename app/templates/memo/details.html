@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}
+    用語詳細画面
+{% endblock %}
+
+{% block content %}
+    {% if memo_lists %}
+        <div>
+            <p>{{ message_list.0 }}</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>用語</th>
+                        <th>用語作成日</th>
+                        <th>詳細</th>
+                        <th>-</th>
+                        <th>-</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for memo in memo_lists %}
+                        <tr>
+                            <td>{{ loop.index }}.</td>
+                            <td>{{ memo.my_word }}</td>
+                            <td>{{ memo.input_date }}</td>
+                            <td>{{ memo.content }}</td>
+                            <td>
+                                <a href="{{ url_for('memo.edit_memo', memo_id=memo.id) }}"
+                                   class="memo button">編集</a>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('main.lists_delete') }}" class="submit button">削除</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

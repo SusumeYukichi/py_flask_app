@@ -17,6 +17,7 @@ header_list = [
     "用語管理画面",
     "用語確認画面",
     "用語削除画面",
+    "用語詳細画面",
 ]
 
 render_list = [
@@ -25,6 +26,7 @@ render_list = [
     "memo/main.html",
     "memo/lists.html",
     "memo/delete.html",
+    "memo/details.html",
 ]
 
 
@@ -111,5 +113,25 @@ def lists_delete():
         render_list[4],
         header_message=header_list[4],
         form=form,
+        memo_lists=memos,
+    )
+
+
+# ========================================
+# 用語詳細ページ
+@main_bp.route("/details/<int:memo_id>")
+@login_required
+def lists_details(memo_id):
+
+    memos = Memo.query.all()
+
+    message_list = [
+        "<登録詳細ページ>",
+    ]
+
+    return render_template(
+        render_list[-1],
+        header_message=header_list[-1],
+        message_list=message_list,
         memo_lists=memos,
     )

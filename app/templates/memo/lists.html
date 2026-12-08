@@ -12,27 +12,14 @@
                 <thead>
                     <tr>
                         <th>No.</th>
-                        <th>用語作成日</th>
                         <th>用語</th>
-                        <th>詳細</th>
-                        <th>-</th>
-                        <th>-</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for memo in memo_lists %}
                         <tr>
-                            <td>{{ loop.index }}.</td>
-                            <td>{{ memo.input_date }}</td>
+                            <td><a href="{{ url_for('main.lists_details', memo_id=memo.id) }}">{{ memo.id }}.</a></td>
                             <td>{{ memo.my_word }}</td>
-                            <td>{{ memo.content }}</td>
-                            <td>
-                                <a href="{{ url_for('memo.edit_memo', memo_id=memo.id) }}"
-                                   class="memo button">編集</a>
-                            </td>
-                            <td>
-                                <a href="{{ url_for('main.lists_delete') }}" class="submit button">削除</a>
-                            </td>
                         </tr>
                     {% endfor %}
                 </tbody>
