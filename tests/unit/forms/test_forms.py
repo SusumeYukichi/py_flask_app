@@ -152,10 +152,7 @@ class TestFormLoginForm:
             assert password_length.min == 4
             assert password_length.max == 10
 
-    def test_error_maxlength_login(
-        self,
-        test_app,
-    ):
+    def test_error_maxlength_login(self, test_app):
         with test_app.test_request_context(
             "/login",
             method="POST",
@@ -170,10 +167,7 @@ class TestFormLoginForm:
             assert form.username.errors == []
             assert "パスワードの長さは4文字以上10文字以内です." in form.password.errors
 
-    def test_error_minlength_login(
-        self,
-        test_app,
-    ):
+    def test_error_minlength_login(self, test_app):
         with test_app.test_request_context(
             "/login",
             method="POST",
@@ -190,10 +184,7 @@ class TestFormLoginForm:
 
 
 class TestFormSignUpForm:
-    def test_success_register(
-        self,
-        test_app,
-    ):
+    def test_success_register(self, test_app):
         with test_app.test_request_context(
             "/register",
             method="POST",
@@ -218,10 +209,7 @@ class TestFormSignUpForm:
                 PasswordField,
             )
 
-    def test_error_empty_register(
-        self,
-        test_app,
-    ):
+    def test_error_empty_register(self, test_app):
         with test_app.test_request_context(
             "/register",
             method="POST",
@@ -236,10 +224,7 @@ class TestFormSignUpForm:
             assert "ユーザー名は必須入力です." in form.username.errors
             assert "パスワードの長さは4文字以上10文字以内です." in form.password.errors
 
-    def test_success_length_register(
-        self,
-        test_app,
-    ):
+    def test_success_length_register(self, test_app):
         with test_app.test_request_context("/register"):
             form = SignUpForm(meta={"csrf": False})
 

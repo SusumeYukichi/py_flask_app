@@ -1,8 +1,5 @@
 class TestCreateAppRoutes:
-    def test_404_page(
-        self,
-        integration_client,
-    ):
+    def test_404_page(self, integration_client):
         response = integration_client.get("/this-page-does-not-exist")
 
         assert response.status_code == 404, (

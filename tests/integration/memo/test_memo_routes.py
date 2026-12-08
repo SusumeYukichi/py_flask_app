@@ -1,8 +1,5 @@
 class TestMemoRoutes:
-    def test_get_new_index(
-        self,
-        integration_client,
-    ):
+    def test_get_new_index(self, integration_client):
         response = integration_client.get("/memo/new")
 
         assert response.status_code == 302, (
