@@ -24,7 +24,7 @@ class InputForm(FlaskForm):
         format="%Y-%m-%d",
     )
 
-    category = StringField(
+    my_word = StringField(
         "登録用語",
         default="プロンプト",
         validators=[
