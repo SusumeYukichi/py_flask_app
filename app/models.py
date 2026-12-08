@@ -20,10 +20,9 @@ class Memo(db.Model):
         nullable=False,
     )
 
-    category = db.Column(
+    my_word = db.Column(
         db.String(30),
         nullable=False,
-        default="未分類",
     )
 
     content = db.Column(
