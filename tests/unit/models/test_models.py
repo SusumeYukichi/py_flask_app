@@ -13,21 +13,15 @@ class TestModelMemo:
         assert list(table.columns.keys()) == [
             "id",
             "input_date",
-            "subject",
             "category",
             "content",
-            "level_radio",
-            "select_category",
             "user_id",
         ]
 
     def test_id(self):
         table = Memo.__table__
 
-        assert isinstance(
-            table.c.id.type,
-            Integer,
-        )
+        assert isinstance(table.c.id.type, Integer)
 
         assert table.c.id.primary_key is True
         assert table.c.id.autoincrement is True
@@ -36,31 +30,14 @@ class TestModelMemo:
     def test_input_date(self):
         table = Memo.__table__
 
-        assert isinstance(
-            table.c.input_date.type,
-            Date,
-        )
+        assert isinstance(table.c.input_date.type, Date)
 
         assert table.c.input_date.nullable is False
-
-    def test_subject(self):
-        table = Memo.__table__
-
-        assert isinstance(
-            table.c.subject.type,
-            String,
-        )
-
-        assert table.c.subject.type.length == 30
-        assert table.c.subject.nullable is False
 
     def test_category(self):
         table = Memo.__table__
 
-        assert isinstance(
-            table.c.category.type,
-            String,
-        )
+        assert isinstance(table.c.category.type, String)
 
         assert table.c.category.type.length == 30
         assert table.c.category.nullable is False
@@ -69,10 +46,7 @@ class TestModelMemo:
     def test_content(self):
         table = Memo.__table__
 
-        assert isinstance(
-            table.c.content.type,
-            Text,
-        )
+        assert isinstance(table.c.content.type, Text)
 
         assert table.c.content.type.length == 200
         assert table.c.content.nullable is False
