@@ -2,8 +2,6 @@ from flask_wtf import FlaskForm
 from wtforms import (
     DateField,
     PasswordField,
-    RadioField,
-    SelectField,
     StringField,
     SubmitField,
     TextAreaField,
@@ -24,39 +22,6 @@ class InputForm(FlaskForm):
             ),
         ],
         format="%Y-%m-%d",
-    )
-
-    subject = StringField(
-        "タイトル",
-        default="IT用語の情報整理",
-        validators=[
-            DataRequired(
-                message="件名は入力必須です.",
-            ),
-            Length(
-                max=30,
-                message="件名は30文字以内で入力してください.",
-            ),
-        ],
-        render_kw={"maxlength": 30},
-    )
-
-    select_category = SelectField(
-        "分類",
-        choices=[
-            ("organize", "情報整理"),
-            ("analysis", ".txt"),
-        ],
-    )
-
-    level_radio = RadioField(
-        "重要度",
-        choices=[
-            ("high", "高"),
-            ("medium", "普通"),
-            ("low", "低"),
-        ],
-        default="medium",
     )
 
     category = StringField(
