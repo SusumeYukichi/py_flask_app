@@ -28,7 +28,7 @@ class TestMemoViews:
             "/memo/new",
             data={
                 "input_date": "2026-08-10",
-                "category": "テストカテゴリ",
+                "my_word": "テストカテゴリ",
                 "content": "新規登録の結合テスト",
             },
         )

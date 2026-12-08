@@ -13,7 +13,7 @@ class TestFormInputForm:
             method="POST",
             data={
                 "input_date": "2026-08-09",
-                "category": "カテゴリのテスト",
+                "my_word": "カテゴリのテスト",
                 "content": "1行目\n2行目",
             },
         ):
@@ -23,13 +23,13 @@ class TestFormInputForm:
 
             assert isinstance(form.input_date, DateField)
 
-            assert isinstance(form.category, StringField)
+            assert isinstance(form.my_word, StringField)
 
             assert isinstance(form.content, TextAreaField)
 
             assert form.input_date.data == date(2026, 8, 9)
 
-            assert form.category.data == "カテゴリのテスト"
+            assert form.my_word.data == "カテゴリのテスト"
             assert form.content.data == "1行目\n2行目"
 
     def test_error_empty_new(self, test_app):
@@ -38,7 +38,7 @@ class TestFormInputForm:
             method="POST",
             data={
                 "input_date": "",
-                "category": "",
+                "my_word": "",
                 "content": "",
             },
         ):
@@ -46,7 +46,7 @@ class TestFormInputForm:
 
             assert form.validate() is False
             assert "日付は入力必須です." in form.input_date.errors
-            assert "カテゴリは入力必須です." in form.category.errors
+            assert "カテゴリは入力必須です." in form.my_word.errors
             assert "内容は入力必須です." in form.content.errors
 
     def test_success_maxlength_new(self, test_app):
@@ -55,7 +55,7 @@ class TestFormInputForm:
 
             category_length = next(
                 validator
-                for validator in form.category.validators
+                for validator in form.my_word.validators
                 if isinstance(
                     validator,
                     Length,
@@ -78,10 +78,10 @@ class TestFormInputForm:
         with test_app.test_request_context("/new"):
             form = InputForm(meta={"csrf": False})
 
-            assert form.category.render_kw["maxlength"] == 25
+            assert form.my_word.render_kw["maxlength"] == 25
             assert form.content.render_kw["maxlength"] == 180
 
-            assert 'maxlength="25"' in str(form.category())
+            assert 'maxlength="25"' in str(form.my_word())
             assert 'maxlength="180"' in str(form.content())
 
     def test_error_length_new(self, test_app):
@@ -90,7 +90,7 @@ class TestFormInputForm:
             method="POST",
             data={
                 "input_date": "2026-08-09",
-                "category": "い" * 26,
+                "my_word": "い" * 26,
                 "content": "う" * 181,
             },
         ):
@@ -98,7 +98,7 @@ class TestFormInputForm:
 
             assert form.validate() is False
 
-            assert "カテゴリは25文字以内で入力してください." in form.category.errors
+            assert "カテゴリは25文字以内で入力してください." in form.my_word.errors
             assert "内容は180文字以内で入力してください." in form.content.errors
 
 
