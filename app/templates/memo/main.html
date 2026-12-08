@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}
+    用語管理画面
+{% endblock %}
+
+{% block header %}
+    {{ super() }}
+    <div>
+        <nav class="app-nav">
+            <ul>
+                <li>
+                    <a href="{{ url_for('memo.new_memo') }}" class="memo button">用語作成</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('main.lists_page') }}" class="memo button">内容確認</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('main.input_file') }}" class="txt button">input.txt</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div>
+        {% for message in message_list %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    </div>
+{% endblock %}
+
+{% block script %}{% endblock %}
+
+{% block footer %}
+    <div>
+        <nav class="app-nav">
+            <a href="{{ url_for('auth.get_logout') }}" class="return-page button">終了</a>
+        </nav>
+    </div>
+{% endblock %}

@@ -22,8 +22,8 @@ header_list = [
 render_list = [
     "main/index.html",
     "text_processing/input.html",
+    "memo/main.html",
     "memo/lists.html",
-    "memo/details.html",
     "memo/delete.html",
 ]
 
