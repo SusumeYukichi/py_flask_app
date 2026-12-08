@@ -30,8 +30,8 @@ user_message = [
 
 @memo_bp.route("/new", methods=["GET", "POST"])
 @login_required
-def new_index():
-    form, memo = get_new_index()
+def new_memo():
+    form, memo = get_new_memo()
 
     if form.validate_on_submit():
         db.session.add(memo)
@@ -94,7 +94,7 @@ def delete_memo(memo_id):
 
 # ========================================
 # 機能の集約
-def get_new_index():
+def get_new_memo():
     form = InputForm()
 
     memo = Memo(
