@@ -2,6 +2,8 @@ from sqlalchemy import Date, Integer, String, Text
 
 from app.models import Memo, User
 
+# ======================================
+
 
 class TestModelMemo:
     def test_table(self):

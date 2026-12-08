@@ -3,12 +3,11 @@ from flask_login import current_user
 from app.extensions import db
 from app.models import User
 
+# ======================================
+
 
 class TestAuthViews:
-    def test_register_views(
-        self,
-        test_app,
-    ):
+    def test_register_views(self, test_app):
         with test_app.app_context():
             db.create_all()
 
@@ -37,10 +36,7 @@ class TestAuthViews:
             assert saved_user is not None
             assert saved_user.check_password("test") is True
 
-    def test_logout_views(
-        self,
-        test_app,
-    ):
+    def test_logout_views(self, test_app):
         with test_app.app_context():
             db.create_all()
 
