@@ -103,6 +103,7 @@ def lists_page():
 
     message_list = [
         "<登録用語一覧>",
+        "詳細を確認する場合は一覧の数字をクリックしてください.",
     ]
 
     memos = Memo.query.all()
