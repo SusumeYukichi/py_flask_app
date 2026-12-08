@@ -26,7 +26,7 @@ class InputForm(FlaskForm):
 
     category = StringField(
         "登録用語",
-        default="Prompt",
+        default="プロンプト",
         validators=[
             DataRequired(
                 message="カテゴリは入力必須です.",
@@ -41,7 +41,7 @@ class InputForm(FlaskForm):
 
     content = TextAreaField(
         "内容",
-        default=("Prompt\n機能:AIに対するテキスト出力\n関連語:AI"),
+        default=("生成AIに対して渡す指示文."),
         validators=[
             DataRequired(
                 message="内容は入力必須です.",
