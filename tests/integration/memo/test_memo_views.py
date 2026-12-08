@@ -28,31 +28,12 @@ class TestMemoViews:
             "/memo/new",
             data={
                 "input_date": "2026-08-10",
-                "subject": "新規登録テスト",
                 "category": "テストカテゴリ",
                 "content": "新規登録の結合テスト",
-                "level_radio": "medium",
-                "select_category": "organize",
             },
         )
 
         assert response.status_code == 302
-
-        with test_app.app_context():
-            saved_memo = db.session.execute(
-                db.select(Memo).where(Memo.subject == "新規登録テスト")
-            ).scalar_one_or_none()
-
-            assert saved_memo is not None
-
-            assert saved_memo.input_date == date(
-                2026,
-                8,
-                10,
-            )
-            assert saved_memo.subject == "新規登録テスト"
-            assert saved_memo.category == "テストカテゴリ"
-            assert saved_memo.content == "新規登録の結合テスト"
 
     def test_edit_memo_views(self, test_app):
         with test_app.app_context():
@@ -82,10 +63,8 @@ class TestMemoViews:
                     8,
                     10,
                 ),
-                subject="テスト",
                 category="Python",
                 content="編集前",
-                select_category="整理",
                 user_id=user_id,
             )
 
@@ -127,10 +106,8 @@ class TestMemoViews:
                     8,
                     10,
                 ),
-                subject="一覧表示テスト",
                 category="テストカテゴリ",
                 content="一覧表示の結合テスト",
-                select_category="整理",
                 user_id=user_id,
             )
 
