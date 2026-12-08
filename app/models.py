@@ -20,11 +20,6 @@ class Memo(db.Model):
         nullable=False,
     )
 
-    subject = db.Column(
-        db.String(30),
-        nullable=False,
-    )
-
     category = db.Column(
         db.String(30),
         nullable=False,
@@ -36,16 +31,6 @@ class Memo(db.Model):
         nullable=False,
     )
 
-    level_radio = db.Column(
-        db.String(10),
-        nullable=False,
-        default="medium",
-    )
-
-    select_category = db.Column(
-        db.String(10),
-        nullable=False,
-    )
     # 外部キー
     user_id = db.Column(
         db.Integer,
