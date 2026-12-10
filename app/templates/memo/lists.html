@@ -8,7 +8,6 @@
     {% if memo_lists %}
         <div>
             <p>{{ message_list.0 }}</p>
-            <p>{{ message_list.1 }}</p>
             <table>
                 <thead>
                     <tr>
@@ -25,6 +24,8 @@
                     {% endfor %}
                 </tbody>
             </table>
+            <hr>
+            <p>{{ message_list.1 }}</p>
         </div>
     {% endif %}
 {% endblock %}
