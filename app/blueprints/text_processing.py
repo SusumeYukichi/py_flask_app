@@ -18,6 +18,7 @@ txt_bp = Blueprint(
 def get_replace(header_message="改行表示画面", user_message="<改行結果>"):
 
     replace_obj = text_processing.get_replace_obj()
+    count_obj = len(replace_obj)
 
     save_obj = text_processing.get_save_obj()
     text_processing.write_file(save_obj)
@@ -27,6 +28,7 @@ def get_replace(header_message="改行表示画面", user_message="<改行結果
         header_message=header_message,
         user_message=user_message,
         obj=replace_obj,
+        count_obj=count_obj,
     )
 
 
