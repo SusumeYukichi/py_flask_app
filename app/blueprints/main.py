@@ -13,62 +13,22 @@ main_bp = Blueprint(
     __name__,
 )
 
-header_list = [
-    "トップページ画面",
-    ".txt表示画面",
-    "用語管理画面",
-    "用語確認画面",
-    "用語削除画面",
-    "用語詳細画面",
-]
-
-render_list = [
-    "main/index.html",
-    "text_processing/input.html",
-    "memo/main.html",
-    "memo/lists.html",
-    "memo/delete.html",
-    "memo/details.html",
-]
 
 # ======================================
 
 
 @main_bp.route("/")
-def index():
-
-    message_list = [
-        "アプリケーションを開始する場合は認証してください.",
-        "<認証機能一覧>",
-        "1.ログイン:\nアカウント認証",
-        "2.新規作成:\nアカウント登録",
-    ]
+def index(header_message="トップページ画面", user_message="<認証機能一覧>"):
 
     return render_template(
-        render_list[0],
-        message_list=message_list,
-        header_message=header_list[0],
-    )
-
-
-# ======================================
-
-
-@main_bp.route("/input")
-def input_file():
-    file_obj = text_processing.get_file_obj()
-    count_obj = len(file_obj)
-
-    message_list = [
-        "<ファイル取得結果>",
-    ]
-
-    return render_template(
-        render_list[1],
-        header_message=header_list[1],
-        message_list=message_list,
-        obj=file_obj,
-        count_obj=count_obj,
+        "main/index.html",
+        header_message=header_message,
+        message_list=[
+            user_message,
+            "1.新規作成",
+            "2.ログイン",
+            "アプリケーションを開始する場合は認証してください.",
+        ],
     )
 
 
@@ -77,20 +37,18 @@ def input_file():
 
 @main_bp.route("/main")
 @login_required
-def main_page():
-
-    message_list = [
-        "<機能一覧>",
-        "1.用語作成:\nIT用語の登録",
-        "2.内容確認:\n登録内容の詳細確認",
-        "3.input.txt:\nテキストファイルの取得",
-        "アプリケーションを終了する場合は，終了を押してください.",
-    ]
+def main_page(header_message="用語管理画面", user_message="<機能一覧>"):
 
     return render_template(
-        render_list[2],
-        header_message=header_list[2],
-        message_list=message_list,
+        "memo/main.html",
+        header_message=header_message,
+        message_list=[
+            user_message,
+            "1.用語作成:IT用語の登録",
+            "2.内容確認:登録内容の詳細確認",
+            "3.input.txt:テキストファイルの取得",
+            "アプリケーションを終了する場合は，終了を押してください.",
+        ],
     )
 
 
@@ -99,19 +57,34 @@ def main_page():
 
 @main_bp.route("/lists")
 @login_required
-def lists_page():
-
-    message_list = [
-        "<登録用語一覧>",
-        "詳細を確認する場合は一覧の数字をクリックしてください.",
-    ]
+def lists_page(header_message="用語確認画面", user_message="<機能一覧>"):
 
     memos = Memo.query.all()
 
     return render_template(
-        render_list[3],
-        header_message=header_list[3],
-        message_list=message_list,
+        "memo/lists.html",
+        header_message=header_message,
+        message_list=[
+            user_message,
+            "詳細を確認する場合は一覧の数字をクリックしてください.",
+        ],
+        memo_lists=memos,
+    )
+
+
+# ======================================
+
+
+@main_bp.route("/details/<int:memo_id>")
+@login_required
+def lists_details(memo_id, header_message="用語詳細画面"):
+
+    memos = Memo.query.all()
+
+    return render_template(
+        "memo/details.html",
+        header_message=header_message,
+        user_message="<登録詳細ページ>",
         memo_lists=memos,
     )
 
@@ -121,34 +94,29 @@ def lists_page():
 
 @main_bp.route("/delete")
 @login_required
-def lists_delete():
+def lists_delete(header_message="用語削除画面"):
     form = InputForm()
 
     memos = Memo.query.all()
 
     return render_template(
-        render_list[4],
-        header_message=header_list[4],
+        "memo/delete.html",
+        header_message=header_message,
         form=form,
         memo_lists=memos,
     )
 
 
 # ========================================
-# 用語詳細ページ
-@main_bp.route("/details/<int:memo_id>")
-@login_required
-def lists_details(memo_id):
-
-    memos = Memo.query.all()
-
-    message_list = [
-        "<登録詳細ページ>",
-    ]
+@main_bp.route("/input")
+def input_file(header_message=".txt表示画面", user_message="<ファイル取得結果>"):
+    file_obj = text_processing.get_file_obj()
+    count_obj = len(file_obj)
 
     return render_template(
-        render_list[-1],
-        header_message=header_list[-1],
-        message_list=message_list,
-        memo_lists=memos,
+        "text_processing/input.html",
+        header_message=header_message,
+        user_message=user_message,
+        obj=file_obj,
+        count_obj=count_obj,
     )
