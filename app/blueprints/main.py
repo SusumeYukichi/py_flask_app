@@ -117,6 +117,12 @@ def input_file(header_message="ファイル表示画面", user_message="<ファ�
         "text_processing/input.html",
         header_message=header_message,
         user_message=user_message,
+        message_list=[
+            "<データ整形機能>",
+            "改行表示:行番号追加と記号調整",
+            "用語抽出:IT用語抽出",
+            "確認する場合はボタンを押してください.",
+        ],
         obj=file_obj,
         count_obj=count_obj,
     )
