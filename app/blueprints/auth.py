@@ -13,27 +13,11 @@ auth_bp = Blueprint(
     url_prefix="/auth",
 )
 
-header_list = [
-    "アカウント作成画面",
-    "ログイン画面",
-]
-
-render_list = [
-    "auth/register.html",
-    "auth/login.html",
-]
-
-user_message = [
-    "アカウント登録",
-    "ログイン",
-    "ログアウト",
-]
-
 # ======================================
 
 
 @auth_bp.route("/register", methods=["GET", "POST"])
-def get_register():
+def get_register(flash_message="アカウント登録"):
     form = SignUpForm()
     if form.validate_on_submit():
         username, password = form.username.data, form.password.data
@@ -42,15 +26,14 @@ def get_register():
         db.session.add(user)
         db.session.commit()
         login_user(user)
-        flash(f"ようこそ {user.username} さん.")
-        flash(f"{user_message[0]} 成功")
+        flash(f"{flash_message} 成功\nようこそ {user.username} さん.")
 
         return redirect(url_for("main.main_page"))
 
     # GETまたはPOST:バリデーションFalse
     return render_template(
-        render_list[0],
-        header_message=header_list[0],
+        "auth/register.html",
+        header_message="アカウント作成画面",
         form=form,
     )
 
@@ -59,28 +42,28 @@ def get_register():
 
 
 @auth_bp.route("/login", methods=["GET", "POST"])
-def get_login():
+def get_login(flash_message="ログイン"):
     form = LoginForm()
     if form.validate_on_submit():
         username, password = form.username.data, form.password.data
+
         user = db.session.scalar(
             db.select(User).filter_by(username=username),
         )
 
         if user is not None and user.check_password(password):
             login_user(user)
-            flash(f"{user_message[1]} 成功")
+            flash(f"{flash_message} 成功")
 
             return redirect(url_for("main.main_page"))
 
         # Formバリデーション:True userのIF判定:False
-        flash(f"{user_message[1]} 認証エラー")
-        flash("ユーザー名またはパスワードをご確認ください.")
+        flash(f"{flash_message} 失敗\nユーザー名またはパスワードをご確認ください.")
 
     # GETまたはFormバリデーション:False
     return render_template(
-        render_list[1],
-        header_message=header_list[1],
+        "auth/login.html",
+        header_message="ログイン画面",
         form=form,
     )
 
@@ -90,8 +73,8 @@ def get_login():
 
 @auth_bp.route("/logout")
 @login_required
-def get_logout():
+def get_logout(flash_message="ログアウト"):
     logout_user()
-    flash(f"{user_message[2]} 成功")
+    flash(f"{flash_message} 成功")
 
     return redirect(url_for("auth.get_login"))

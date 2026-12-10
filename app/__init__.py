@@ -12,38 +12,18 @@ from .extensions import csrf, db, login_manager, migrate
 
 # ======================================
 
-message_list = [
-    "認証",
-    "エラー内容",
-    "ステータスコード:404",
-    "お探しのページは見つかりませんでした.",
-]
 
-render_list = [
-    "error/404.html",
-]
-
-# ======================================
-
-
-def create_app(config_class=Config):
+def create_app(config_class=Config, flash_message="認証失敗"):
 
     APP_DIR = Path(__file__).resolve().parent
 
-    app = Flask(
-        __name__,
-        instance_path=str(APP_DIR / "instance"),
-    )
+    app = Flask(__name__, instance_path=str(APP_DIR / "instance"))
 
     app.config.from_object(config_class)
 
     db.init_app(app)
 
-    migrate.init_app(
-        app,
-        db,
-        directory=str(APP_DIR / "migrations"),
-    )
+    migrate.init_app(app, db, directory=str(APP_DIR / "migrations"))
 
     csrf.init_app(app)
     app.register_blueprint(main_bp)
@@ -53,18 +33,21 @@ def create_app(config_class=Config):
 
     login_manager.init_app(app)
     login_manager.login_view = "auth.get_login"
-    login_manager.login_message = f"{message_list[0]} エラー 再ログインしてください."
+    login_manager.login_message = f"{flash_message} 再ログインが必要です."
     login_manager.user_loader(load_user)
 
     # エラーハンドラー
     @app.errorhandler(404)
-    def show_404_page(error):
-        print(f"{message_list[1]}\n{error.description}")
+    def show_404_page(error, user_message="エラー内容"):
+        print(f"{user_message}:\n{error.description}")
 
         return render_template(
-            render_list[0],
-            header_message=message_list[2],
-            error_message=message_list[-1],
+            "error/404.html",
+            header_message="ステータスコード:404",
+            error_message=[
+                "エラーメッセージ",
+                "お探しのページは見つかりませんでした.",
+            ],
         ), 404
 
     return app
