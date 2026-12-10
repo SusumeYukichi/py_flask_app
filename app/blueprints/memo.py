@@ -13,41 +13,26 @@ memo_bp = Blueprint(
     url_prefix="/memo",
 )
 
-header_list = [
-    "用語新規作成画面",
-    "用語編集(更新)画面",
-]
-
-render_list = [
-    "memo/new.html",
-    "memo/edit.html",
-]
-
-user_message = [
-    "用語新規作成",
-    "用語編集",
-    "用語削除",
-]
 
 # ======================================
 
 
 @memo_bp.route("/new", methods=["GET", "POST"])
 @login_required
-def new_memo():
+def new_memo(header_message="用語新規作成画面", flash_message="用語作成"):
     form, memo = get_new_memo()
 
     if form.validate_on_submit():
         db.session.add(memo)
         db.session.commit()
 
-        flash(f"{user_message[0]} 成功")
+        flash(f"{flash_message} 成功")
         return redirect(url_for("main.main_page"))
 
     # GETまたはPOST:バリデーションFalse
     return render_template(
-        render_list[0],
-        header_message=header_list[0],
+        "memo/new.html",
+        header_message=header_message,
         form=form,
     )
 
@@ -57,7 +42,7 @@ def new_memo():
 
 @memo_bp.route("/edit/<int:memo_id>", methods=["GET", "POST"])
 @login_required
-def edit_memo(memo_id):
+def edit_memo(memo_id, header_message="用語編集(更新)画面", flash_message="用語編集"):
     id = memo_id
 
     memos = db.select(Memo).where(Memo.id == id)
@@ -71,14 +56,14 @@ def edit_memo(memo_id):
         memo.my_word = form.my_word.data
         memo.content = form.content.data
         db.session.commit()
-        flash(f"{user_message[1]} 成功")
+        flash(f"{flash_message} 成功")
 
         return redirect(url_for("main.main_page"))
 
     # GETまたはPOST:バリデーションFalse
     return render_template(
-        render_list[1],
-        header_message=header_list[1],
+        "memo/edit.html",
+        header_message=header_message,
         form=form,
     )
 
@@ -88,7 +73,7 @@ def edit_memo(memo_id):
 
 @memo_bp.route("/delete/<int:memo_id>", methods=["POST"])
 @login_required
-def delete_memo(memo_id):
+def delete_memo(memo_id, flash_message="用語削除"):
     id = memo_id
 
     memos = db.select(Memo).where(Memo.id == id)
@@ -97,7 +82,7 @@ def delete_memo(memo_id):
 
     db.session.delete(memo)
     db.session.commit()
-    flash(f"{user_message[2]} 成功")
+    flash(f"{flash_message} 成功")
 
     return redirect(url_for("main.main_page"))
 
