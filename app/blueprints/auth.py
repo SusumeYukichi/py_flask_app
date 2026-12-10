@@ -17,7 +17,7 @@ auth_bp = Blueprint(
 
 
 @auth_bp.route("/register", methods=["GET", "POST"])
-def get_register(flash_message="アカウント登録"):
+def get_register(header_message="アカウント作成画面", flash_message="アカウント登録"):
     form = SignUpForm()
     if form.validate_on_submit():
         username, password = form.username.data, form.password.data
@@ -33,7 +33,7 @@ def get_register(flash_message="アカウント登録"):
     # GETまたはPOST:バリデーションFalse
     return render_template(
         "auth/register.html",
-        header_message="アカウント作成画面",
+        header_message=header_message,
         form=form,
     )
 
@@ -42,7 +42,7 @@ def get_register(flash_message="アカウント登録"):
 
 
 @auth_bp.route("/login", methods=["GET", "POST"])
-def get_login(flash_message="ログイン"):
+def get_login(header_message="ログイン画面", flash_message="ログイン"):
     form = LoginForm()
     if form.validate_on_submit():
         username, password = form.username.data, form.password.data
@@ -63,7 +63,7 @@ def get_login(flash_message="ログイン"):
     # GETまたはFormバリデーション:False
     return render_template(
         "auth/login.html",
-        header_message="ログイン画面",
+        header_message=header_message,
         form=form,
     )
 
