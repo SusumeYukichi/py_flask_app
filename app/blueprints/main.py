@@ -18,7 +18,7 @@ main_bp = Blueprint(
 
 
 @main_bp.route("/")
-def index(header_message="トップページ画面", user_message="<認証機能一覧>"):
+def index(header_message="トップページ画面", user_message="<認証機能>"):
 
     return render_template(
         "main/index.html",
@@ -37,7 +37,7 @@ def index(header_message="トップページ画面", user_message="<認証機能
 
 @main_bp.route("/main")
 @login_required
-def main_page(header_message="用語管理画面", user_message="<機能一覧>"):
+def main_page(header_message="用語管理画面", user_message="<用語管理>"):
 
     return render_template(
         "memo/main.html",
@@ -57,7 +57,7 @@ def main_page(header_message="用語管理画面", user_message="<機能一覧>"
 
 @main_bp.route("/lists")
 @login_required
-def lists_page(header_message="用語確認画面", user_message="<機能一覧>"):
+def lists_page(header_message="用語確認画面", user_message="<用語一覧>"):
 
     memos = Memo.query.all()
 
@@ -84,7 +84,7 @@ def lists_details(memo_id, header_message="用語詳細画面"):
     return render_template(
         "memo/details.html",
         header_message=header_message,
-        user_message="<登録詳細ページ>",
+        user_message="<用語の詳細>",
         memo_lists=memos,
     )
 
@@ -109,7 +109,7 @@ def lists_delete(header_message="用語削除画面"):
 
 # ========================================
 @main_bp.route("/input")
-def input_file(header_message=".txt表示画面", user_message="<ファイル取得結果>"):
+def input_file(header_message="ファイル表示画面", user_message="<ファイル取得結果>"):
     file_obj = text_processing.get_file_obj()
     count_obj = len(file_obj)
 

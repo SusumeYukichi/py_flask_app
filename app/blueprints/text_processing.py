@@ -15,7 +15,7 @@ txt_bp = Blueprint(
 
 
 @txt_bp.route("/replace")
-def get_replace(header_message="改行表示画面", user_message="<認証機能一覧>"):
+def get_replace(header_message="改行表示画面", user_message="<改行結果>"):
 
     replace_obj = text_processing.get_replace_obj()
 
