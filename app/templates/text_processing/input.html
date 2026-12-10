@@ -23,11 +23,14 @@
 {% block content %}
     <div>
         <p>{{ user_message }}</p>
-        <p class="bs4-count-text">文字数:<span>{{ count_obj }}</span></p>
+        <hr>
     </div>
-    <hr>
     <div>
         <p class="bs4-input-text">{{ obj }}</p>
+    </div>
+    <div>
+        <hr>
+        <p class="bs4-count-text">テキストの文字数:<span>{{ count_obj }}</span></p>
     </div>
 {% endblock %}
 

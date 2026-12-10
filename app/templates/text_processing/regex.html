@@ -8,7 +8,6 @@
     {{ super() }}
     <div>
         <p>{{ user_message }}</p>
-        <p class="app-count-up">用語数:<span>{{ count_obj }}</span></p>
     </div>
 {% endblock %}
 
@@ -31,6 +30,10 @@
                     {% endfor %}
                 </tbody>
             </table>
+        </div>
+        <div>
+            <hr>
+            <p class="app-count-up">用語数:<span>{{ count_obj }}</span></p>
         </div>
     {% endif %}
 {% endblock %}
