@@ -28,6 +28,11 @@ def get_file_path(root_dir):
 
 def read_file(file_path):
     read_obj = file_path.read_text(encoding="utf-8")
+
+    # 入力ファイルの空行削除
+    if read_obj.endswith("\n"):
+        read_obj = read_obj.rstrip("\n")
+
     current_app.logger.info("input.txtの読み込みが完了しました.")
     return read_obj
 
@@ -75,6 +80,7 @@ def get_file_obj():
     root_dir = get_root_dir()
     file_path = get_file_path(root_dir)
     file_obj = read_file(file_path)
+
     return file_obj
 
 
