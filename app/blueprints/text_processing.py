@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template
+from flask import Blueprint, flash, redirect, render_template, url_for
 
 from ..services import text_processing
 
@@ -25,6 +25,17 @@ def get_replace(header_message="改行表示画面", user_message="<改行結果
         obj=replace_obj,
         count_obj=count_obj,
     )
+
+
+# ======================================
+# 改行表示のテキスト保存
+@txt_bp.route("/save")
+def save_file(flash_message="ファイル保存"):
+    replace_obj = text_processing.get_replace_obj()
+    text_processing.write_file(replace_obj)
+    flash(f"{flash_message} 成功")
+
+    return redirect(url_for("main.main_page"))
 
 
 # ======================================

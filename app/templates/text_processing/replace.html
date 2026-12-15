@@ -13,5 +13,10 @@
     <div>
         <hr>
         <p class="bs4-count-text">合計:<span>{{ count_obj }}</span>文字</p>
+        <hr>
+        <p>テキストを保存する場合は下記のボタンを押してください.</p>
+        <nav class="app-nav">
+            <a href="{{ url_for('txt.save_file') }}" class="submit button">保存</a>
+        </nav>
     </div>
 {% endblock %}
