@@ -1,65 +1,41 @@
 import re
 from pathlib import Path
 
+# 絶対パス py_flask_app/app
 from flask import current_app
 
+
 # ======================================
-
-
-def get_root_dir():
+def read_file():
     root_dir = Path(current_app.root_path)
-
-    return root_dir
-
-
-def get_save_dir(root_dir):
-    save_dir = root_dir / "instance" / "text_files"
-    save_path = save_dir / "output.txt"
-
-    return save_dir, save_path
-
-
-def get_file_path(root_dir):
     file_path = root_dir / "text_files" / "input" / "input.txt"
-    current_app.logger.info("input.txtのパス取得が完了しました.")
-
-    return file_path
-
-
-def read_file(file_path):
-    read_obj = file_path.read_text(encoding="utf-8")
-
-    # 入力ファイルの空行削除
-    if read_obj.endswith("\n"):
-        read_obj = read_obj.rstrip("\n")
+    with open(file_path, encoding="utf-8") as fn:
+        read_obj = fn.read()
+        if read_obj.endswith("\n"):
+            # 入力ファイルの空行削除
+            read_obj = read_obj.rstrip("\n")
 
     current_app.logger.info("input.txtの読み込みが完了しました.")
     return read_obj
 
 
-def get_list_obj(file_obj):
-    list_obj = file_obj.split("\n")
-
-    return list_obj
-
-
-def get_new_list(list_obj):
+# ======================================
+def get_new_list(read_obj):
     new_list = []
+    list_obj = read_obj.split("\n")
     for i, obj in enumerate(list_obj):
-        replace_obj = (
-            obj.replace("。", ".\n")
-            .replace("：", ":\n")
-            .replace("、", ",")
-            .replace("（", " (")
-            .replace("）", ") ")
-        )
+        obj_01 = obj.replace("。", ".\n").replace("、", ",\n")
+        result = obj_01.replace("：", ":").replace("（", " (").replace("）", ") ")
+        new_list.append(f"<{i + 1}>\n{result}")
 
-        new_list.append(f"{i + 1}. {replace_obj}")
+    save_obj = "\n".join(new_list)
 
-    return new_list
+    return save_obj
 
 
-def get_match_obj(file_obj):
+# ========================================
+# 正規表現
+def get_match_obj(read_obj):
 
     pattern_obj = re.compile(
         r"""
@@ -69,51 +45,36 @@ def get_match_obj(file_obj):
     )
 
     # match_obj　list型
-    match_obj = pattern_obj.findall(file_obj)
+    match_obj = pattern_obj.findall(read_obj)
 
     return match_obj
 
 
 # ========================================
-# 機能の集約
-def get_file_obj():
-    root_dir = get_root_dir()
-    file_path = get_file_path(root_dir)
-    file_obj = read_file(file_path)
-
-    return file_obj
-
-
-# 機能の集約
+# データ整形処理　機能の集約
 def get_replace_obj():
-    file_obj = get_file_obj()
-    list_obj = get_list_obj(file_obj)
-    new_list = get_new_list(list_obj)
-    replace_obj = "\n".join(new_list)
+    read_obj = read_file()
+    replace_obj = get_new_list(read_obj)
     return replace_obj
 
 
-# 機能の集約
-def get_regex_obj():
-    file_obj = get_file_obj()
-    regex_obj = get_match_obj(file_obj)
+# ========================================
+# 保存処理
+def write_file(replace_obj):
+    root_dir = Path(current_app.root_path)
+    save_dir = root_dir / "instance" / "text_files"
+    save_dir.mkdir(parents=True, exist_ok=True)
+    save_path = save_dir / "output.txt"
+    with open(save_path, mode="w", encoding="utf-8") as fn:
+        fn.write(replace_obj)
 
-    return regex_obj
+    current_app.logger.info("ファイル保存が完了しました.")
 
 
 # ========================================
-# データ整形結果
-def get_save_obj():
-    save_obj = get_replace_obj()
+# 正規表現　機能の集約
+def get_regex_obj():
+    read_obj = read_file()
+    regex_obj = get_match_obj(read_obj)
 
-    return save_obj
-
-
-# 保存処理
-def write_file(save_obj):
-    root_dir = get_root_dir()
-    save_dir, save_path = get_save_dir(root_dir)
-    save_dir.mkdir(parents=True, exist_ok=True)
-    save_path.write_text(save_obj, encoding="utf-8")
-
-    current_app.logger.info("ファイル保存が完了しました.")
+    return regex_obj

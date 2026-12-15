@@ -110,8 +110,8 @@ def lists_delete(header_message="用語削除画面"):
 # ========================================
 @main_bp.route("/input")
 def input_file(header_message="ファイル表示画面", user_message="<ファイル取得結果>"):
-    file_obj = text_processing.get_file_obj()
-    count_obj = len(file_obj)
+    read_obj = text_processing.read_file()
+    count_obj = len(read_obj)
 
     return render_template(
         "text_processing/input.html",
@@ -123,6 +123,6 @@ def input_file(header_message="ファイル表示画面", user_message="<ファ�
             "用語抽出:IT用語抽出",
             "確認する場合はボタンを押してください.",
         ],
-        obj=file_obj,
+        obj=read_obj,
         count_obj=count_obj,
     )

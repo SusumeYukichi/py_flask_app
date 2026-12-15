@@ -12,16 +12,11 @@ txt_bp = Blueprint(
 
 
 # ======================================
-
-
 @txt_bp.route("/replace")
 def get_replace(header_message="改行表示画面", user_message="<改行結果>"):
 
     replace_obj = text_processing.get_replace_obj()
     count_obj = len(replace_obj)
-
-    save_obj = text_processing.get_save_obj()
-    text_processing.write_file(save_obj)
 
     return render_template(
         "text_processing/replace.html",
@@ -33,8 +28,6 @@ def get_replace(header_message="改行表示画面", user_message="<改行結果
 
 
 # ======================================
-
-
 @txt_bp.route("/regex")
 def get_regex(header_message="用語抽出画面", user_message="<抽出結果 (重複削除)>"):
 
