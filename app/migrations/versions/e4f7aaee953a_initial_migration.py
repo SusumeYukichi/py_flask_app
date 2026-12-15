@@ -1,8 +1,8 @@
-"""empty message
+"""Initial migration
 
-Revision ID: 2312d988c001
+Revision ID: e4f7aaee953a
 Revises:
-Create Date: 2026-09-15 09:21:14.215607
+Create Date: 2026-12-15 12:07:47.627234
 
 """
 
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 from alembic import op
 
 # revision identifiers, used by Alembic.
-revision = "2312d988c001"
+revision = "e4f7aaee953a"
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -30,12 +30,8 @@ def upgrade():
         "memo_table",
         sa.Column("id", sa.Integer(), autoincrement=True, nullable=False),
         sa.Column("input_date", sa.Date(), nullable=False),
-        sa.Column("subject", sa.String(length=30), nullable=False),
-        sa.Column("category", sa.String(length=30), nullable=False),
+        sa.Column("my_word", sa.String(length=30), nullable=False),
         sa.Column("content", sa.Text(length=200), nullable=False),
-        sa.Column("level_radio", sa.String(length=10), nullable=False),
-        sa.Column("close_date", sa.Date(), nullable=False),
-        sa.Column("select_category", sa.String(length=10), nullable=False),
         sa.Column("user_id", sa.Integer(), nullable=False),
         sa.ForeignKeyConstraint(["user_id"], ["users.id"], name="fk_memos_users"),
         sa.PrimaryKeyConstraint("id"),
